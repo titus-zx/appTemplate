@@ -639,8 +639,11 @@ body.sidebar-collapsed .main-nav a.active i {
     position: sticky;
     top: 0;
     z-index: 10;
-    padding: var(--spacing-sm) 0;
-    /* Keeping vertical padding for header readability */
+    padding: 12px 16px;
+    height: 40px;
+    max-height: 40px;
+    /* Exact height for consistency */
+    box-sizing: border-box;
 }
 
 .data-table th:first-child,
@@ -651,9 +654,13 @@ body.sidebar-collapsed .main-nav a.active i {
 /* ... existing th styles ... */
 
 .data-table tbody tr {
+    height: 40px;
+    max-height: 40px;
+    /* Same as header for consistency */
     transition: all var(--transition-speed) ease;
     border-left: 4px solid transparent;
     /* Reserve space for hover effect */
+    box-sizing: border-box;
 }
 
 .data-table tbody tr:hover {
@@ -661,9 +668,20 @@ body.sidebar-collapsed .main-nav a.active i {
     border-left: 4px solid var(--primary-color);
 }
 
+.data-table td {
+    padding: 0 16px;
+    height: 40px;
+    max-height: 40px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
 .data-table .actions {
     display: flex;
     gap: var(--spacing-sm);
+    white-space: nowrap;
+    align-items: center;
+    justify-content: flex-start;
 }
 
 .data-table .actions button {
@@ -674,6 +692,9 @@ body.sidebar-collapsed .main-nav a.active i {
     border-radius: var(--border-radius);
     color: var(--text-secondary);
     transition: all var(--transition-speed) ease;
+    max-height: 32px;
+    line-height: 1;
+    box-sizing: border-box;
 }
 
 .data-table .actions button:hover {

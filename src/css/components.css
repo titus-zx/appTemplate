@@ -154,7 +154,7 @@
 }
 
 /* Orders Section */
-.orders-section {
+.module-section {
     background-color: var(--surface);
     border-radius: var(--border-radius);
     border: 1px solid var(--border-color);
@@ -164,22 +164,27 @@
     flex-direction: column;
 }
 
-.orders-section .section-header {
-    padding: var(--spacing-lg);
+.module-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 85px;
+    padding: 0 var(--spacing-lg);
     margin-bottom: 0;
     border-bottom: 1px solid var(--border-color);
+    box-sizing: border-box;
 }
 
-.orders-section .section-header .section-title {
+.module-section .section-header .section-title {
     margin-bottom: 0;
 }
 
-.orders-section .filter-section {
+.module-section .filter-section {
     margin: var(--spacing-lg);
     border: 1px solid var(--border-color);
 }
 
-.orders-section .data-grid {
+.module-section .data-grid {
     padding: 0 var(--spacing-lg) 30px;
     margin: 0;
     border: none;
@@ -187,46 +192,18 @@
     box-shadow: none;
 }
 
-.orders-section .pagination-section {
+.module-section .pagination-section {
     border-top: 1px solid var(--border-color);
     margin-top: 0;
     border-radius: 0 0 var(--border-radius) var(--border-radius);
     background: transparent;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--spacing-lg);
-}
-
-#addNewOrder {
-    width: 180px;
-}
-
-#addLineItem {
-    width: 180px;
-}
-
-#addLineItem:hover {
-    background-color: var(--primary-color);
-    color: white;
-    border-color: var(--primary-color);
-}
-
-
-/* Filter Section */
-.filter-section {
-    background-color: var(--hover-bg);
     border-radius: var(--border-radius);
     padding: var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
 }
 
 .filter-grid {
     display: grid;
-    grid-template-columns: 3fr 2fr 2fr 2fr auto auto;
+    grid-template-columns: 3fr 2fr 2fr 2fr;
     gap: var(--spacing-md);
     align-items: center;
 }
@@ -288,6 +265,13 @@
 
 .btn-primary:hover {
     opacity: 0.9;
+}
+
+/* Primary buttons in section headers */
+.section-header .btn-primary {
+    width: 200px;
+    min-width: 200px;
+    white-space: nowrap;
 }
 
 .btn-secondary {

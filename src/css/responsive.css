@@ -169,7 +169,7 @@
         grid-template-columns: 1fr;
     }
 
-    .orders-section {
+    .module-section {
         padding: var(--spacing-md);
     }
 

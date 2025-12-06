@@ -48,26 +48,64 @@ This template serves as the standard structure for all new modules. Use this as 
             <div class="main-header-container"></div>
             <script src="js/header.js"></script>
 
+
             <!-- MODULE-SPECIFIC CONTENT STARTS HERE -->
             
-            <!-- Example: Data Table Module -->
-            <section class="{module}-section">
-                <!-- Filters Section (optional) -->
+            <!-- Data Table Module (Sales, Customers, Products, etc.) -->
+            <section class="module-section">
+                <!-- Section Header: Filters + Action Button -->
                 <div class="section-header">
-                    <!-- Filter controls go here -->
-                    <!-- Action buttons go here -->
+                    <div class="filter-grid">
+                        <div class="filter-input-wrapper">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="search{Module}" placeholder="Search ..."
+                                aria-label="Search by...">
+                        </div>
+                        <!-- Add 2-3 more filters as needed -->
+                    </div>
+                    <button id="addNew{Module}" class="btn btn-primary">
+                        <i class="ph ph-plus"></i>
+                        New {Module}
+                    </button>
                 </div>
                 
-                <!-- Data Grid Section -->
-                <div class="data-grid">
-                    <!-- Table goes here -->
-                    <!-- Empty state goes here -->
-                    <!-- Loading state goes here -->
+                <!-- Data Grid: Table + States -->
+                <div class="data-grid" aria-labelledby="{module}TableTitle">
+                    <h4 id="{module}TableTitle" class="visually-hidden">{Module} Table</h4>
+                    <div class="table-wrapper">
+                        <table class="data-table" role="grid">
+                            <thead>
+                                <tr>
+                                    <th scope="col"><!-- Column headers --></th>
+                                </tr>
+                            </thead>
+                            <tbody id="{module}TableBody">
+                                <!-- Rows injected by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="emptyState" class="empty-state" style="display: none;" role="alert">
+                        <!-- Empty state content -->
+                    </div>
+                    <div id="loadingState" class="loading-state" style="display: none;" role="status">
+                        <!-- Loading state content -->
+                    </div>
                 </div>
                 
-                <!-- Pagination Section (optional) -->
-                <div class="pagination-section">
-                    <!-- Pagination controls go here -->
+                <!-- Pagination Section -->
+                <div class="pagination-section" aria-label="Pagination controls">
+                    <div class="pagination-info">
+                        <label for="itemsPerPage">Show:</label>
+                        <select id="itemsPerPage">
+                            <option value="10">10 rows</option>
+                            <option value="25">25 rows</option>
+                            <option value="50">50 rows</option>
+                        </select>
+                        <span id="totalCount" class="total-count">Total: 0 items</span>
+                    </div>
+                    <div class="pagination-controls">
+                        <!-- Pagination buttons -->
+                    </div>
                 </div>
             </section>
             
@@ -193,6 +231,48 @@ This template serves as the standard structure for all new modules. Use this as 
 - Format: kebab-case
 - Use semantic names
 - Examples: `section-header`, `btn-primary`, `data-grid`
+
+---
+
+## Critical Consistency Standards
+
+### Filter Section **[MUST FOLLOW]**
+- **Always use 4-column grid** (`.filter-grid`)
+- Even if module has fewer than 4 filters, maintain 4-column layout
+- Order: Search → Date/Category → Status → Empty/Future
+- All filter inputs: 40px height
+- Each filter wrapped in `.filter-input-wrapper`
+
+### Button Sizing **[MUST FOLLOW]**
+- **Primary action buttons**: min-width 140px, height 40px
+- Icon-only buttons: 32×32px
+- Pagination buttons: 32×32px
+- Use `white-space: nowrap` on text buttons
+
+### Table Layout **[MUST FOLLOW]**
+- **Header rows**: Exactly 48px height
+- **Data rows**: Exactly 56px height
+- Cell padding: 12px 16px
+- Actions column: min 100px width, right-aligned
+
+### Modal Behavior **[MUST FOLLOW]**
+- **Add mode**: Empty form, "New {Entity}" title
+- **Edit mode**: Pre-populated form, "Edit {Entity}" title  
+- **Delete mode**: Separate confirmation modal with warning
+- Save button in header (no footer)
+- Close on: X button, outside click, Escape key
+
+### Theme Support **[MUST FOLLOW]**
+- All colors use CSS variables
+- No hardcoded colors
+- Use `--brand-color`, `--background`, `--sidebar-bg`, etc.
+
+### Mobile Responsive **[MUST FOLLOW]**
+- Breakpoint: 768px
+- Filters stack vertically on mobile
+- Tables convert to cards with `data-label` attributes
+- 4px left border with `var(--primary-color)` on mobile rows
+- Touch targets minimum 44px
 
 ---
 

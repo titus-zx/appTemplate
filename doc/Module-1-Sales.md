@@ -198,64 +198,114 @@ Columns displayed in the main data grid:
 - **Cancelled**: Red (#ef4444)
 
 ### Empty State
-- **Icon**: ph-inbox
-- **Title**: "No Orders Found"
-- **Message**: "There are no sales orders matching your criteria. Try adjusting your filters or create a new order."
-- **Action**: "Create First Order" button
-
-### Loading State
-- **Indicator**: Spinner animation
-- **Message**: "Loading orders..."
+- **Icon**: Shopping cart icon
+- **Message**: "No orders found"
+- **Action**: "Create New Order" button
 
 ---
 
-## 9. Data Storage
+## 9. UI/UX Implementation Details
 
-### Storage Method
-- **Type**: Browser localStorage
-- **Key**: `salesOrders`
-- **Format**: JSON array
+### Module Structure
+```html
+<section class="module-section">
+  <div class="section-header"><!-- Filters + Action Button --></div>
+  <div class="data-grid"><!-- Table + States --></div>
+  <div class="pagination-section"><!-- Pagination --></div>
+</section>
+```
 
-### Data Structure Example
+### Section Header
+- **Height**: `85px` (fixed)
+- **Padding**: `0 var(--spacing-lg)` (no vertical padding)
+- **Alignment**: Vertically centered (`align-items: center`)
+- **Display**: Flex with `justify-content: space-between`
+- **Border**: Bottom border `1px solid var(--border-color)`
+
+### Filter Grid
+- **Grid Template**: `3fr 2fr 2fr 2fr` (Search: 3 columns, Others: 2 columns each)
+- **Filters**: 4 total (Search, From Date, To Date, Status)
+- **Gap**: `var(--spacing-md)`
+- **Alignment**: `align-items: center`
+
+### Primary Action Button
+- **Width**: `200px` (fixed)
+- **Min-Width**: `200px`
+- **Text**: "New Order"
+- **Icon**: Plus icon (`ph-plus`)
+- **Class**: `.btn .btn-primary`
+
+### Table Specifications
+- **Row Height**: `40px` (header and data rows)
+- **Cell Padding**: `0 16px` (no vertical padding)
+- **Vertical Align**: `middle`
+- **Box Sizing**: `border-box`
+- **Actions Column**: Left-aligned (`justify-content: flex-start`)
+
+### Modal Behavior
+- **Open Class**: `.show` (NOT `.active`)
+- **Add Mode**: 
+  - Title: "New Order" with plus icon
+  - Form: Empty/default values
+- **Edit Mode**:
+  - Title: "Edit Order" with pencil icon
+  - Form: Pre-populated with existing data
+- **Close Triggers**: Close button, Cancel button, Outside click
+
+### Pagination
+- **Items Per Page**: 10, 25, 50 rows
+- **Controls**: First, Previous, Next, Last buttons
+- **Info Display**: "Page X of Y" and "Total: N orders"
+
+### Responsive Behavior
+- **Breakpoint**: 768px
+- **Mobile**: Filters stack vertically, table converts to cards
+- **Touch Targets**: Minimum 44px for mobile
+
+---
+
+## 10. Data Storage
+
+### localStorage Key
+- **Key Name**: `salesOrders`
+- **Format**: JSON array of order objects
+- **Structure**:
 ```json
 {
-  "id": "SO-1062",
-  "customerName": "Siti Nurhaliza",
-  "orderDate": "2024-12-30",
-  "totalAmount": 2500000,
-  "status": "Delivered",
-  "notes": "Rush delivery requested",
-  "items": [
-    {
-      "product": "Product D",
-      "quantity": 1,
-      "price": 2500000
-    }
-  ],
-  "createdAt": "2024-12-30T10:30:00.000Z",
-  "updatedAt": "2024-12-30T15:45:00.000Z"
+  "id": "SO-001",
+  "customerName": "John Doe",
+  "orderDate": "2024-01-15",
+  "status": "Pending",
+  "totalAmount": 1500000,
+  "notes": "",
+  "lineItems": [...],
+  "createdAt": "2024-01-15T10:30:00Z",
+  "updatedAt": "2024-01-15T10:30:00Z"
 }
 ```
 
 ---
 
-## 10. Accessibility Features
+## 11. Accessibility
 
-### ARIA Labels
-- Form fields have proper labels and aria-required attributes
-- Modal dialogs have aria-modal and aria-labelledby
-- Table has proper scope attributes for headers
-- Buttons have aria-label for icon-only buttons
+### ARIA Attributes
+- `aria-label` for icon-only buttons
+- `aria-labelledby` for modal dialogs
+- `aria-modal="true"` for modals
+- `role="grid"` for data table
+- `aria-live="polite"` for pagination info
 
 ### Keyboard Navigation
 - Tab order follows logical flow
-- Enter key submits forms
-- Escape key closes modals
-- Arrow keys navigate pagination
+- Enter submits forms
+- Escape closes modals
+- Focus visible on all interactive elements
 
 ---
 
-## Version History
+## 12. Version History
+
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0 | 2024-12-06 | System | Initial data specification |
+| 1.0 | 2024-01-01 | System | Initial specification |
+| 1.1 | 2024-12-07 | System | Updated UI/UX standards: 40px rows, 85px header, 3:2:2:2 filter grid, .show modal class |

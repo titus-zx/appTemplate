@@ -5,32 +5,32 @@ This document contains reusable HTML patterns for common UI components. Copy-pas
 
 ---
 
-## 1. Filter Section Pattern
+## 1. Filter Section Pattern **[CRITICAL: FLEXIBLE GRID WITH RATIO]**
 
-### Basic Filter Section
+### Standard Filter Section
 ```html
 <div class="section-header">
     <div class="filter-grid">
-        <!-- Search Filter -->
+        <!-- Filter 1: Search (3 columns) -->
         <div class="filter-input-wrapper">
             <i class="ph ph-magnifying-glass"></i>
             <input type="text" id="search{Entity}" placeholder="Search ..." 
                 aria-label="Search by {fields}">
         </div>
         
-        <!-- Date Range Filters -->
+        <!-- Filter 2: Date/Category (2 columns) -->
         <div class="filter-input-wrapper">
             <i class="ph ph-calendar"></i>
-            <input type="date" id="filterFromDate" aria-label="Filter from date" 
-                placeholder="From Date">
-        </div>
-        <div class="filter-input-wrapper">
-            <i class="ph ph-calendar"></i>
-            <input type="date" id="filterToDate" aria-label="Filter to date" 
-                placeholder="To Date">
+            <input type="date" id="filterFromDate" aria-label="Filter from date">
         </div>
         
-        <!-- Status/Category Filter -->
+        <!-- Filter 3: Date/Category (2 columns) - OPTIONAL -->
+        <div class="filter-input-wrapper">
+            <i class="ph ph-calendar"></i>
+            <input type="date" id="filterToDate" aria-label="Filter to date">
+        </div>
+        
+        <!-- Filter 4: Status (2 columns) - OPTIONAL -->
         <div class="filter-input-wrapper">
             <i class="ph ph-funnel"></i>
             <select id="filter{Property}" aria-label="Filter by {property}">
@@ -41,13 +41,40 @@ This document contains reusable HTML patterns for common UI components. Copy-pas
         </div>
     </div>
     
-    <!-- Action Button -->
+    <!-- Action Button (NO inline styles) -->
     <button id="addNew{Entity}" class="btn btn-primary">
         <i class="ph ph-plus"></i>
         New {Entity}
     </button>
 </div>
 ```
+
+**GRID RATIO SYSTEM**:
+- **Search field**: 3 columns (wider)
+- **Other fields**: 2 columns each (narrower)
+- **Total**: Can have 2, 3, or 4 filters
+- **Examples**:
+  - 2 filters: Search (3) + Status (2) = 5 columns
+  - 3 filters: Search (3) + Date (2) + Status (2) = 7 columns
+  - 4 filters: Search (3) + Date (2) + Date (2) + Status (2) = 9 columns
+
+**CSS Implementation**:
+```css
+.filter-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr 2fr 2fr;
+    gap: var(--spacing-md);
+}
+```
+
+**CRITICAL RULES**:
+- ✅ **NO inline styles** - Button width (200px) applied via CSS
+- ✅ **NO HTML comments** between filter wrappers (only in documentation)
+- ✅ **NO extra blank lines** between elements
+- ✅ First filter (search) always gets 3 columns
+- ✅ Remaining filters get 2 columns each
+- ✅ All filter inputs must be 40px height
+- ✅ Primary button width: 200px (via CSS: `.section-header .btn-primary`)
 
 **Variables to Replace**:
 - `{Entity}` - Singular entity name (e.g., "Order", "Customer")

@@ -225,6 +225,229 @@ Each module specification must include:
 - Define color scheme in specifications
 - Ensure sufficient contrast for accessibility
 
+### 6.4.5 Complete UI/UX Consistency **[CRITICAL]**
+All data table modules must have IDENTICAL structure and styling:
+
+- **No Inline Styles**: All styling must be in CSS files, never inline `style="..."` attributes
+- **Consistent Spacing**: No extra blank lines between major sections
+- **Identical Class Names**: Use exact same class names for same elements
+- **Same HTML Structure**: Follow exact same nesting and element order
+- **Consistent Comments**: Use same comment style and placement
+- **Button Styling**: All primary action buttons get min-width from CSS, not inline
+- **Icon Usage**: Use same Phosphor icons for same purposes across modules
+
+**Verification Checklist**:
+- [ ] No inline styles in HTML
+- [ ] Same number of blank lines between sections
+- [ ] Same class names for equivalent elements
+- [ ] Same ARIA attributes
+- [ ] Same icon classes
+- [ ] Same button structure
+- [ ] Same table structure
+- [ ] Same modal structure
+
+### 6.5 Filter Section Layout **[CRITICAL FOR CONSISTENCY]**
+
+**Grid Ratio System**:
+- **Search field**: 3 columns (wider for better UX)
+- **Other fields**: 2 columns each (narrower)
+- **Flexible**: Can have 2, 3, or 4 filters total
+- **Grid Template**: `grid-template-columns: 3fr 2fr 2fr 2fr`
+
+**Filter Configurations**:
+- **2 Filters**: Search (3) + Status (2) = 5 columns used
+- **3 Filters**: Search (3) + Category (2) + Status (2) = 7 columns used  
+- **4 Filters**: Search (3) + Date (2) + Date (2) + Status (2) = 9 columns used
+
+**Example Structure**:
+```html
+<div class="filter-grid">
+    <div class="filter-input-wrapper"><!-- Search: 3 columns --></div>
+    <div class="filter-input-wrapper"><!-- Filter 2: 2 columns --></div>
+    <div class="filter-input-wrapper"><!-- Filter 3: 2 columns (optional) --></div>
+    <div class="filter-input-wrapper"><!-- Filter 4: 2 columns (optional) --></div>
+</div>
+```
+
+**CSS Specification**:
+```css
+.filter-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr 2fr 2fr;
+    gap: var(--spacing-md);
+}
+```
+
+### 6.6 Button Sizing Standards **[CRITICAL FOR CONSISTENCY]**
+- **Primary Action Button** (New Order, New Customer, etc.):
+  - Width: `200px` (fixed, not minimum)
+  - Padding: `10px 20px`
+  - Height: `40px`
+  - Icon size: `20px`
+  - Text centered
+  - Use `white-space: nowrap` to prevent text wrapping
+  - Applied via CSS: `.section-header .btn-primary { width: 200px; }`
+  
+- **Icon-Only Buttons** (Edit, Delete):
+  - Max height: `32px`
+  - Icon size: `18px`
+  - Centered icon
+  - Padding: `var(--spacing-xs)`
+
+- **Pagination Buttons**:
+  - Icon buttons: `32px × 32px`
+  - Icon size: `16px`
+
+### 6.7 Table Layout Standards **[CRITICAL FOR CONSISTENCY]**
+
+**CRITICAL**: All data table modules MUST use the generic `.module-section` class and follow this exact structure:
+
+```html
+<section class="module-section">
+    <div class="section-header">
+        <div class="filter-grid"><!-- filters --></div>
+        <button class="btn btn-primary"><!-- action button --></button>
+    </div>
+    <div class="data-grid">
+        <h4 class="visually-hidden">Table Title</h4>
+        <div class="table-wrapper">
+            <table class="data-table"><!-- table content --></table>
+        </div>
+        <div class="empty-state"><!-- empty state --></div>
+        <div class="loading-state"><!-- loading state --></div>
+    </div>
+    <div class="pagination-section">
+        <div class="pagination-info"><!-- items per page --></div>
+        <div class="pagination-controls"><!-- page navigation --></div>
+    </div>
+</section>
+```
+
+**Row Heights** (EXACT VALUES):
+- **Header Row**: `height: 40px`, `max-height: 40px`
+- **Data Row**: `height: 40px`, `max-height: 40px` (SAME as header)
+- **Cell Padding**: `padding: 0 16px` (NO vertical padding)
+- **Vertical Alignment**: `vertical-align: middle`
+- **Box Sizing**: `box-sizing: border-box` (REQUIRED)
+
+**Table Cell Alignment**:
+- Text fields: Left-aligned
+- Numbers/Currency: Right-aligned  
+- Status badges: Left-aligned
+- **Actions**: **Left-aligned** (changed from right)
+
+**Actions Column**:
+- Display: `flex`
+- Gap: `var(--spacing-sm)`
+- Justify: `flex-start` (left-aligned)
+- Align items: `center`
+- No wrap: `white-space: nowrap`
+- Max height for buttons: `32px`
+
+**CSS Specification**:
+```css
+.data-table thead tr {
+    height: 40px;
+    max-height: 40px;
+    box-sizing: border-box;
+}
+
+.data-table tbody tr {
+    height: 40px;
+    max-height: 40px;
+    box-sizing: border-box;
+}
+
+.data-table td {
+    padding: 0 16px;  /* NO vertical padding */
+    height: 40px;
+    max-height: 40px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+.data-table .actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    white-space: nowrap;
+    align-items: center;
+  
+- **Modal Structure**:
+  - Header: Title + Save button + Close button
+  - Body: Form sections with `.form-grid`
+  - No footer (actions in header)
+  - Close on: X button, Cancel, outside click, Escape key
+  
+- **Form Validation**:
+  - Required fields marked with `*`
+  - Validation on submit
+  - Error messages displayed clearly
+  - Focus on first error field
+
+### 6.9 Theme Consistency **[CRITICAL FOR CONSISTENCY]**
+All modules must support theme switching and use CSS variables:
+
+- **Colors**: Use CSS variables from `variables.css`
+  - `--brand-color` for primary elements
+  - `--background` for main background
+  - `--sidebar-bg` for sidebar and secondary backgrounds
+  - `--text-primary` and `--text-secondary` for text
+  - `--hover-bg` for hover states
+  
+- **Buttons**: Must use theme-aware classes
+  - `.btn-primary` uses `var(--gradient-primary)`
+  - Status badges use theme colors
+  - Icon buttons use `var(--brand-color)` on hover
+  
+- **Modal Headers**: Use `var(--sidebar-bg)` background
+- **Table Headers**: Use `var(--background)` background
+- **No Hardcoded Colors**: All colors must be CSS variables
+
+### 6.10 Mobile Responsiveness **[CRITICAL FOR CONSISTENCY]**
+All data table modules must be fully responsive:
+
+- **Breakpoint**: 768px (mobile vs desktop)
+
+- **Mobile Filter Section**:
+  - Stack filters vertically
+  - Full-width inputs
+  - "New {Entity}" button full-width below filters
+  
+- **Mobile Table**:
+  - Convert to card-based layout
+  - Each row becomes a card
+  - Use `data-label` attributes for field labels
+  - 4px left border with `var(--primary-color)`
+  - Actions aligned to right
+  
+- **Mobile Pagination**:
+  - Compact layout
+  - Smaller buttons
+  - Stacked on very small screens
+  
+- **Mobile Modal**:
+  - Full-screen or near full-screen
+  - Scrollable content
+  - Larger touch targets (min 44px)
+  - Bottom sheet style preferred
+
+**Required CSS**:
+```css
+@media (max-width: 767px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .data-table {
+        /* Card-based layout */
+    }
+    
+    .data-table tr {
+        border-left: 4px solid var(--primary-color);
+    }
+}
+```
+
 ---
 
 ## 7. Accessibility Standards
