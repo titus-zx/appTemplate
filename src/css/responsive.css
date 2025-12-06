@@ -118,14 +118,16 @@
     }
 
     .main-content {
-        padding: var(--spacing-md);
+        padding: 0;
     }
 
     .main-header {
         padding: var(--spacing-md);
+        margin: 0 0 var(--spacing-md) 0 !important;
         display: flex;
         align-items: center;
         gap: var(--spacing-md);
+        height: auto !important;
     }
 
     .main-header .header-left {
@@ -167,22 +169,26 @@
 
     .filter-grid {
         grid-template-columns: 1fr;
+        width: 100%;
     }
 
     .module-section {
         padding: var(--spacing-md);
+        margin: 0 var(--spacing-sm);
     }
 
     .section-header {
         flex-direction: column;
         align-items: stretch;
         gap: var(--spacing-md);
-        padding: 0 0 var(--spacing-lg) 0 !important;
+        height: auto !important;
+        padding: var(--spacing-md) !important;
         margin-bottom: var(--spacing-lg) !important;
     }
 
     .section-header .btn {
         width: 100%;
+        min-width: 100%;
     }
 
     .data-grid {
@@ -211,28 +217,37 @@
         margin-bottom: var(--spacing-md);
         border-radius: var(--border-radius);
         overflow: visible;
+        height: auto !important;
+        max-height: none !important;
+        padding: var(--spacing-sm);
     }
 
     .data-grid td {
         border: none;
         position: relative;
-        padding-left: 50%;
-        padding-right: var(--spacing-sm);
-        padding-top: 8px;
-        padding-bottom: 8px;
+        padding-left: 50% !important;
+        padding-right: var(--spacing-md) !important;
+        padding-top: var(--spacing-sm) !important;
+        padding-bottom: var(--spacing-sm) !important;
         text-align: right;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 36px;
     }
 
     .data-grid td::before {
         content: attr(data-label);
         position: absolute;
         left: 0;
-        width: 45%;
-        padding-left: var(--spacing-sm);
-        white-space: nowrap;
+        top: 0;
+        width: 48%;
+        padding-left: var(--spacing-md);
+        padding-top: var(--spacing-sm);
+        white-space: normal;
         text-align: left;
         font-weight: 600;
         color: var(--text-secondary);
+        line-height: 1.4;
     }
 
     .data-table td.actions {
@@ -244,6 +259,10 @@
     .pagination-section {
         flex-direction: column;
         gap: var(--spacing-md);
+        border: 1px solid var(--border-color) !important;
+        border-radius: var(--border-radius) !important;
+        padding: var(--spacing-md) !important;
+        margin: var(--spacing-md) 0 !important;
     }
 
     .pagination-info,
