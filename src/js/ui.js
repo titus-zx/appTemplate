@@ -3,6 +3,7 @@
 
 import { salesOrderService, getLocalStorageItem, initializeSalesOrders } from './data.js';
 import { formatDate, formatCurrency } from './formatters.js';
+import { initDashboardCharts } from './charts.js';
 
 // Ensure data is initialized
 initializeSalesOrders();
@@ -10,6 +11,9 @@ initializeSalesOrders();
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize data first
     initializeSalesOrders();
+
+    // Initialize Dashboard Charts (if elements exist)
+    initDashboardCharts();
 
     // Check if user is logged in on page load
     if (!getLocalStorageItem('isLoggedIn')) {

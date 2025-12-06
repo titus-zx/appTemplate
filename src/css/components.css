@@ -377,6 +377,21 @@
     color: #dc2626;
 }
 
+.status-badge.processing {
+    background-color: rgba(96, 165, 250, 0.2);
+    color: #2563eb;
+}
+
+.status-badge.shipped {
+    background-color: rgba(139, 92, 246, 0.2);
+    color: #7c3aed;
+}
+
+.status-badge.delivered {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #059669;
+}
+
 .status-badge i {
     font-size: 0.8rem;
 }

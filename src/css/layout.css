@@ -1168,3 +1168,88 @@ body.sidebar-collapsed .sidebar-header {
 .line-item-row .remove-item-btn:hover {
     background-color: #dc2626;
 }
+
+/* Chart Section Styles */
+.charts-section {
+    background-color: var(--surface);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-controls {
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.chart-controls .input-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: 0;
+}
+
+.chart-controls select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    min-width: 200px;
+}
+
+.charts-row {
+    display: flex;
+    gap: var(--spacing-lg);
+    width: 100%;
+}
+
+.chart-container {
+    background: #fff;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    position: relative;
+    /* Ensure charts have a height */
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-container h3 {
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    text-align: center;
+    flex-shrink: 0;
+    /* Header shouldn't shrink */
+}
+
+.canvas-wrapper {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+    /* Important for firefox/flex overflow */
+    width: 100%;
+}
+
+.chart-container-pie {
+    flex: 1;
+}
+
+.chart-container-line {
+    flex: 3;
+}
+
+/* Responsive Charts */
+@media (max-width: 992px) {
+    .charts-row {
+        flex-direction: column;
+    }
+
+    .chart-container-pie,
+    .chart-container-line {
+        flex: auto;
+        width: 100%;
+    }
+}

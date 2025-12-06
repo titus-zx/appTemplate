@@ -12,113 +12,55 @@ export function setLocalStorageItem(key, value) {
 }
 
 // Sample Data Structure for Sales Orders
-const initialSalesOrders = [
-    {
-        id: "SO-001",
-        customerName: "Budi Santoso",
-        orderDate: "2024-12-01",
-        totalAmount: 1250000,
-        status: "Pending",
-        items: [{ product: "Product A", quantity: 2, price: 625000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-002",
-        customerName: "Siti Nurhaliza",
-        orderDate: "2024-11-28",
-        totalAmount: 750000,
-        status: "Completed",
-        items: [{ product: "Product B", quantity: 1, price: 750000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-003",
-        customerName: "Ahmad Wijaya",
-        orderDate: "2024-11-25",
-        totalAmount: 300500,
-        status: "Cancelled",
-        items: [{ product: "Product C", quantity: 3, price: 100167 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-004",
-        customerName: "Dewi Lestari",
-        orderDate: "2024-12-02",
-        totalAmount: 2100000,
-        status: "Pending",
-        items: [{ product: "Product A", quantity: 4, price: 525000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-005",
-        customerName: "Andi Prasetyo",
-        orderDate: "2024-11-30",
-        totalAmount: 99900,
-        status: "Completed",
-        items: [{ product: "Product D", quantity: 1, price: 99900 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-006",
-        customerName: "Rina Kusuma",
-        orderDate: "2024-11-29",
-        totalAmount: 150000,
-        status: "Pending",
-        items: [{ product: "Product E", quantity: 5, price: 30000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-007",
-        customerName: "Hendra Gunawan",
-        orderDate: "2024-12-03",
-        totalAmount: 500000,
-        status: "Completed",
-        items: [{ product: "Product A", quantity: 1, price: 500000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-008",
-        customerName: "Maya Anggraini",
-        orderDate: "2024-12-04",
-        totalAmount: 600000,
-        status: "Pending",
-        items: [{ product: "Product F", quantity: 2, price: 300000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-009",
-        customerName: "Rudi Hartono",
-        orderDate: "2024-11-27",
-        totalAmount: 180000,
-        status: "Cancelled",
-        items: [{ product: "Product G", quantity: 6, price: 30000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-    },
-    {
-        id: "SO-010",
-        customerName: "Lina Marlina",
-        orderDate: "2024-12-01",
-        totalAmount: 420000,
-        status: "Completed",
-        items: [{ product: "Product H", quantity: 2, price: 210000 }],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
+// Sample Data Generator
+const generateMockOrders = () => {
+    const orders = [];
+    const products = [
+        { name: "Product A", price: 625000 },
+        { name: "Product B", price: 750000 },
+        { name: "Product C", price: 100167 },
+        { name: "Product D", price: 2500000 },
+        { name: "Product E", price: 150000 }
+    ];
+    const statuses = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
+    const customers = ["Budi Santoso", "Siti Nurhaliza", "Ahmad Wijaya", "Dewi Lestari", "Rina Kurnia", "Eko Prasetyo"];
+
+    // Generate orders for December 2024 (and some for Jan 2025)
+    for (let day = 1; day <= 31; day++) {
+        // Generate 1-3 orders per day to vary the line chart
+        const ordersPerDay = Math.floor(Math.random() * 3) + 1;
+
+        for (let i = 0; i < ordersPerDay; i++) {
+            const dateStr = `2024-12-${day.toString().padStart(2, '0')}`;
+            const randomProduct = products[Math.floor(Math.random() * products.length)];
+            const quantity = Math.floor(Math.random() * 3) + 1;
+
+            orders.push({
+                id: `SO-${orders.length + 1001}`,
+                customerName: customers[Math.floor(Math.random() * customers.length)],
+                orderDate: dateStr,
+                totalAmount: randomProduct.price * quantity,
+                status: statuses[Math.floor(Math.random() * statuses.length)],
+                items: [{ product: randomProduct.name, quantity: quantity, price: randomProduct.price }],
+                createdAt: new Date(dateStr).toISOString(),
+                updatedAt: new Date(dateStr).toISOString()
+            });
+        }
     }
-];
+    return orders;
+};
+
+const initialSalesOrders = generateMockOrders();
+
 
 // Initialize sales orders in localStorage if not already present
+// Initialize sales orders in localStorage if not already present
+const DATA_VERSION = 'v1.4'; // Increment this to force data reset
 export function initializeSalesOrders() {
-    if (!localStorage.getItem('salesOrders')) {
+    const storedVersion = localStorage.getItem('dataVersion');
+    if (!localStorage.getItem('salesOrders') || storedVersion !== DATA_VERSION) {
         setLocalStorageItem('salesOrders', initialSalesOrders);
+        localStorage.setItem('dataVersion', DATA_VERSION);
     }
 }
 
