@@ -1243,6 +1243,7 @@ body.sidebar-collapsed .main-nav a.active i {
     border-radius: var(--border-radius);
     padding: var(--spacing-lg);
     box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
 }
 
 .chart-controls {
