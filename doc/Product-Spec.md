@@ -45,7 +45,56 @@
 
 ## 4. Module Specifications
 
-Refer to `Modules.md` for detailed specifications of application modules.
+### 4.1 Main Navigation Modules
+
+The application includes the following modules accessible from the main navigation menu ([menu.html](../src/menu.html)):
+
+#### MAIN Section
+
+| Module | Icon | Status | File | Specification |
+|--------|------|--------|------|---------------|
+| **Dashboard** | ph-chart-line | ✅ Implemented | [home.html](../src/home.html) | [Module-0-Dashboard.md](Module-0-Dashboard.md) |
+| **Sales Orders** | ph-shopping-cart | ✅ Implemented | [sales.html](../src/sales.html) | [Module-1-Sales.md](Module-1-Sales.md) |
+| **Customers** | ph-users | 📝 Planned | - | - |
+| **Products** | ph-package | 📝 Planned | - | - |
+| **Reports** | ph-file-text | 📝 Planned | - | - |
+
+#### SETTINGS Section
+
+| Module | Icon | Status | Description |
+|--------|------|--------|-------------|
+| **Settings** | ph-gear | 📝 Planned | Application settings and preferences |
+| **Theme** | ph-palette | ✅ Implemented | Theme color selection (Blue, Green, Purple) |
+
+### 4.2 Implemented Module Details
+
+#### Dashboard (Module-0)
+- **Purpose**: Display key performance indicators and visual analytics
+- **Features**:
+  - 4 KPI cards (Total Orders, Total Revenue, Active Customers, Pending Orders)
+  - Orders by Status pie chart
+  - Daily Orders line chart
+  - Month filter for chart data
+- **Data Source**: Sales orders from localStorage
+- **Specification**: [Module-0-Dashboard.md](Module-0-Dashboard.md)
+
+#### Sales Orders (Module-1)
+- **Purpose**: Manage sales orders with full CRUD operations
+- **Features**:
+  - Search and filter (by date range and status)
+  - Data table with pagination
+  - Add/Edit order modal with line items
+  - Delete confirmation
+  - Status badges
+- **Data Source**: localStorage (`salesOrders` key)
+- **Specification**: [Module-1-Sales.md](Module-1-Sales.md)
+
+### 4.3 Module Development Guidelines
+
+For creating new modules, refer to:
+- **Template**: [Rule-1-Module-Template.md](Rule-1-Module-Template.md)
+- **Patterns**: [Rule-2-Component-Patterns.md](Rule-2-Component-Patterns.md)
+
 
 ## 5. Responsive Design Specifications
 
