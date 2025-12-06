@@ -404,6 +404,41 @@ body.sidebar-collapsed .sidebar-header {
     justify-content: center;
 }
 
+/* Collapsed sidebar: active menu item shows as rounded square around icon */
+body.sidebar-collapsed .main-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+body.sidebar-collapsed .main-nav a {
+    justify-content: center;
+    padding: var(--spacing-sm);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.sidebar-collapsed .main-nav a,
+body.sidebar-collapsed .main-nav a:hover {
+    background: transparent !important;
+    border-left: none !important;
+}
+
+body.sidebar-collapsed .main-nav a.active,
+body.sidebar-collapsed .main-nav a.active:hover {
+    background: var(--sidebar-active-bg) !important;
+    border-radius: var(--border-radius);
+    border-left: none !important;
+}
+
+body.sidebar-collapsed .main-nav a.active i {
+    color: var(--brand-color);
+}
+
 .main-content {
     flex-grow: 1;
     padding: var(--spacing-lg);
