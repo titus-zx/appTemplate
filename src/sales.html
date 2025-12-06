@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Application Mockup</title>
+    <title>Dashboard - SmartApp</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -127,14 +128,22 @@
                         <span id="totalCount" class="total-count">Total: 0 orders</span>
                     </div>
                     <div class="pagination-controls">
-                        <button id="prevPage" class="pagination-btn" aria-label="Previous page">
+                        <button id="firstPage" class="pagination-btn pagination-btn-icon" aria-label="First page"
+                            title="First page">
+                            <i class="ph ph-caret-double-left"></i>
+                        </button>
+                        <button id="prevPage" class="pagination-btn pagination-btn-icon" aria-label="Previous page"
+                            title="Previous page">
                             <i class="ph ph-caret-left"></i>
-                            Previous
                         </button>
                         <span id="pageInfo" class="page-info" aria-live="polite">Page 1 of 1</span>
-                        <button id="nextPage" class="pagination-btn" aria-label="Next page">
-                            Next
+                        <button id="nextPage" class="pagination-btn pagination-btn-icon" aria-label="Next page"
+                            title="Next page">
                             <i class="ph ph-caret-right"></i>
+                        </button>
+                        <button id="lastPage" class="pagination-btn pagination-btn-icon" aria-label="Last page"
+                            title="Last page">
+                            <i class="ph ph-caret-double-right"></i>
                         </button>
                     </div>
                 </div>

@@ -1,0 +1,8 @@
+.pagination-btn-icon {
+    padding: var(--spacing-sm);
+    min-width: auto;
+}
+
+.pagination-btn-icon i {
+    margin: 0;
+}

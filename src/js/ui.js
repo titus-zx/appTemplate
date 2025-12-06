@@ -27,8 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const applyFiltersBtn = document.getElementById('applyFilters');
     const clearFiltersBtn = document.getElementById('clearFilters');
     const itemsPerPageSelect = document.getElementById('itemsPerPage');
+    const firstPageBtn = document.getElementById('firstPage');
     const prevPageBtn = document.getElementById('prevPage');
     const nextPageBtn = document.getElementById('nextPage');
+    const lastPageBtn = document.getElementById('lastPage');
     const pageInfoSpan = document.getElementById('pageInfo');
     const totalCountSpan = document.getElementById('totalCount');
     const addNewOrderBtn = document.getElementById('addNewOrder');
@@ -53,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentSalesOrders = [];
     let currentPage = 1;
-    let currentItemsPerPage = parseInt(itemsPerPageSelect.value);
+    let currentItemsPerPage = itemsPerPageSelect ? parseInt(itemsPerPageSelect.value) : 10;
     let currentSortColumn = 'orderDate';
     let currentSortDirection = 'desc';
     let orderToDeleteId = null;
@@ -77,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (totalRevenueEl) {
             const totalRevenue = orders.reduce((sum, order) => sum + parseFloat(order.totalAmount || 0), 0);
-            totalRevenueEl.textContent = `$${totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            totalRevenueEl.textContent = formatCurrency(totalRevenue);
         }
 
         if (activeCustomersEl) {
@@ -209,63 +211,88 @@ document.addEventListener('DOMContentLoaded', () => {
         nextPageBtn.disabled = currentPage === totalPages || totalItems === 0;
     };
 
-    // Event Listeners for Filters and Pagination
-    if (applyFiltersBtn) {
-        applyFiltersBtn.addEventListener('click', applyFiltersAndSort);
-    }
-    if (clearFiltersBtn) {
-        clearFiltersBtn.addEventListener('click', () => {
-            searchOrderIdInput.value = '';
-            filterFromDateInput.value = '';
-            filterToDateInput.value = '';
-            filterStatusSelect.value = 'All';
-            currentSortColumn = 'orderDate';
-            currentSortDirection = 'desc';
-            applyFiltersAndSort();
-        });
-    }
-    itemsPerPageSelect.addEventListener('change', (event) => {
-        currentItemsPerPage = parseInt(event.target.value);
-        currentPage = 1;
-        updatePagination();
-    });
-    prevPageBtn.addEventListener('click', () => {
-        if (currentPage > 1) {
-            currentPage--;
-            updatePagination();
+    // Event Listeners for Filters and Pagination - Only if table exists
+    if (salesOrderTableBody) {
+        if (applyFiltersBtn) {
+            applyFiltersBtn.addEventListener('click', applyFiltersAndSort);
         }
-    });
-    nextPageBtn.addEventListener('click', () => {
-        const totalPages = Math.ceil(currentSalesOrders.length / currentItemsPerPage);
-        if (currentPage < totalPages) {
-            currentPage++;
-            updatePagination();
-        }
-    });
-
-    // Sortable columns
-    document.querySelectorAll('.data-table th').forEach(header => {
-        header.addEventListener('click', () => {
-            const headerText = header.textContent.trim();
-            const column = columnMap[headerText];
-
-            if (column) {
-                if (currentSortColumn === column) {
-                    currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
-                } else {
-                    currentSortColumn = column;
-                    currentSortDirection = 'asc';
-                }
-
-                document.querySelectorAll('.data-table th').forEach(th => {
-                    th.removeAttribute('aria-sort');
-                });
-                header.setAttribute('aria-sort', currentSortDirection === 'asc' ? 'ascending' : 'descending');
-
+        if (clearFiltersBtn) {
+            clearFiltersBtn.addEventListener('click', () => {
+                searchOrderIdInput.value = '';
+                filterFromDateInput.value = '';
+                filterToDateInput.value = '';
+                filterStatusSelect.value = 'All';
+                currentSortColumn = 'orderDate';
+                currentSortDirection = 'desc';
                 applyFiltersAndSort();
-            }
+            });
+        }
+        if (itemsPerPageSelect) {
+            itemsPerPageSelect.addEventListener('change', (event) => {
+                currentItemsPerPage = parseInt(event.target.value);
+                currentPage = 1;
+                updatePagination();
+            });
+        }
+        if (firstPageBtn) {
+            firstPageBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage = 1;
+                    updatePagination();
+                }
+            });
+        }
+        if (prevPageBtn) {
+            prevPageBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    updatePagination();
+                }
+            });
+        }
+        if (nextPageBtn) {
+            nextPageBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(currentSalesOrders.length / currentItemsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    updatePagination();
+                }
+            });
+        }
+        if (lastPageBtn) {
+            lastPageBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(currentSalesOrders.length / currentItemsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage = totalPages;
+                    updatePagination();
+                }
+            });
+        }
+
+        // Sortable columns
+        document.querySelectorAll('.data-table th').forEach(header => {
+            header.addEventListener('click', () => {
+                const headerText = header.textContent.trim();
+                const column = columnMap[headerText];
+
+                if (column) {
+                    if (currentSortColumn === column) {
+                        currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSortColumn = column;
+                        currentSortDirection = 'asc';
+                    }
+
+                    document.querySelectorAll('.data-table th').forEach(th => {
+                        th.removeAttribute('aria-sort');
+                    });
+                    header.setAttribute('aria-sort', currentSortDirection === 'asc' ? 'ascending' : 'descending');
+
+                    applyFiltersAndSort();
+                }
+            });
         });
-    });
+    }
 
     // Modal related functions
     const focusableElementsString = 'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex="0"], [contenteditable]';
@@ -363,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <label>Subtotal</label>
                 <input type="text" class="line-item-subtotal" placeholder="0.00" value="${(quantity * price).toFixed(2)}" readonly aria-readonly="true" aria-label="Subtotal">
             </div>
-            <button type="button" class="remove-item-btn" aria-label="Remove line item"><i class="ph ph-x"></i></button>
+            <button type="button" class="remove-item-btn" aria-label="Remove line item"><i class="ph ph-trash"></i></button>
         `;
         lineItemsContainer.appendChild(div);
 
@@ -399,7 +426,9 @@ document.addEventListener('DOMContentLoaded', () => {
         openModal(orderModal);
     };
 
-    addNewOrderBtn.addEventListener('click', openAddOrderModal);
+    if (addNewOrderBtn) {
+        addNewOrderBtn.addEventListener('click', openAddOrderModal);
+    }
 
     if (quickAddOrderBtn) {
         quickAddOrderBtn.addEventListener('click', openAddOrderModal);
@@ -409,7 +438,9 @@ document.addEventListener('DOMContentLoaded', () => {
         emptyStateAddOrderBtn.addEventListener('click', openAddOrderModal);
     }
 
-    addLineItemBtn.addEventListener('click', () => addLineItemRow());
+    if (addLineItemBtn) {
+        addLineItemBtn.addEventListener('click', () => addLineItemRow());
+    }
 
     const showToast = (message, type = 'info', duration = 4000) => {
         const toastContainer = document.getElementById('toastContainer');
@@ -438,51 +469,53 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    orderForm.addEventListener('submit', (event) => {
-        event.preventDefault();
+    if (orderForm) {
+        orderForm.addEventListener('submit', (event) => {
+            event.preventDefault();
 
-        const orderId = modalOrderIdInput.value;
-        const customerName = modalCustomerNameInput.value;
-        const orderDate = modalOrderDateInput.value;
-        const totalAmount = parseFloat(modalTotalAmountInput.value);
-        const status = modalStatusSelect.value;
-        const notes = modalNotesTextarea.value;
+            const orderId = modalOrderIdInput.value;
+            const customerName = modalCustomerNameInput.value;
+            const orderDate = modalOrderDateInput.value;
+            const totalAmount = parseFloat(modalTotalAmountInput.value);
+            const status = modalStatusSelect.value;
+            const notes = modalNotesTextarea.value;
 
-        const items = [];
-        lineItemsContainer.querySelectorAll('.line-item-row').forEach(row => {
-            const product = row.querySelector('.line-item-product').value;
-            const quantity = parseFloat(row.querySelector('.line-item-quantity').value);
-            const price = parseFloat(row.querySelector('.line-item-price').value);
-            if (product && quantity > 0 && price >= 0) {
-                items.push({ product, quantity, price });
+            const items = [];
+            lineItemsContainer.querySelectorAll('.line-item-row').forEach(row => {
+                const product = row.querySelector('.line-item-product').value;
+                const quantity = parseFloat(row.querySelector('.line-item-quantity').value);
+                const price = parseFloat(row.querySelector('.line-item-price').value);
+                if (product && quantity > 0 && price >= 0) {
+                    items.push({ product, quantity, price });
+                }
+            });
+
+            if (!customerName || !orderDate || items.length === 0) {
+                showToast('Please fill in all required fields and add at least one line item.', 'error');
+                return;
             }
+
+            const newOrderData = {
+                customerName,
+                orderDate,
+                totalAmount,
+                status,
+                items,
+                notes,
+            };
+
+            if (orderId === 'Auto-generated') {
+                salesOrderService.createOrder(newOrderData);
+                showToast('Order created successfully!', 'success');
+            } else {
+                salesOrderService.updateOrder({ ...newOrderData, id: orderId });
+                showToast('Order updated successfully!', 'success');
+            }
+
+            closeModal(orderModal);
+            applyFiltersAndSort();
         });
-
-        if (!customerName || !orderDate || items.length === 0) {
-            showToast('Please fill in all required fields and add at least one line item.', 'error');
-            return;
-        }
-
-        const newOrderData = {
-            customerName,
-            orderDate,
-            totalAmount,
-            status,
-            items,
-            notes,
-        };
-
-        if (orderId === 'Auto-generated') {
-            salesOrderService.createOrder(newOrderData);
-            showToast('Order created successfully!', 'success');
-        } else {
-            salesOrderService.updateOrder({ ...newOrderData, id: orderId });
-            showToast('Order updated successfully!', 'success');
-        }
-
-        closeModal(orderModal);
-        applyFiltersAndSort();
-    });
+    }
 
     const openEditOrderModal = (id) => {
         const order = salesOrderService.getOrderById(id);
@@ -524,7 +557,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Initial render
-    applyFiltersAndSort();
+    // Initial render - only if table exists
+    if (salesOrderTableBody) {
+        applyFiltersAndSort();
+    } else {
+        // If no table, we might still need to update KPIs for dashboard
+        let orders = salesOrderService.getAllOrders();
+        updateKPICards(orders);
+    }
 
     // Sidebar menu active state
     document.addEventListener('click', (event) => {

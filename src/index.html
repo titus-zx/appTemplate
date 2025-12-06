@@ -1,33 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Application Mockup</title>
+    <title>Login - SmartApp</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
+
 <body>
     <div class="login-container">
         <div class="login-card">
             <div class="logo-area">
-                <h1>Application Mockup</h1>
+                <h1>SmartApp</h1>
             </div>
-            <form id="loginForm">
+            <form id="loginForm" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
                 <div class="input-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email" required value="demo@smartapp.com">
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required
+                        value="demo@smartapp.com">
                 </div>
                 <div class="input-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required value="password123!@#" aria-describedby="password-error">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required
+                        value="password123!@#" aria-describedby="password-error">
                 </div>
                 <div class="form-options">
-                    <input type="checkbox" id="rememberMe">
-                    <label for="rememberMe">Remember me</label>
+                    <div>
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
                     <a href="#" class="forgot-password" role="link" aria-disabled="true">Forgot password?</a>
                 </div>
                 <button type="submit" class="btn btn-primary">Login</button>
@@ -38,4 +45,5 @@
     <script src="js/auth.js"></script>
     <script src="js/utils.js"></script>
 </body>
+
 </html>

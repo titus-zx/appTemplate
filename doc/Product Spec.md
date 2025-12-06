@@ -1,8 +1,8 @@
-# Application Mockup - Product Specification
+# SmartApp - Product Specification
 
 ## 1. Overview
 
-**Product Name:** Application Mockup  
+**Product Name:** SmartApp  
 **Version:** 1.0  
 **Purpose:** A lightweight HTML/CSS/JS template application for rapid prototyping and gathering user feedback without requiring backend infrastructure or build tools.
 

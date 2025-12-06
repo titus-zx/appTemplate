@@ -35,6 +35,35 @@
     flex-shrink: 0;
 }
 
+/* KPI Icon Color Variants - Toned Down */
+.kpi-icon.purple {
+    background-color: #f3e8ff;
+    /* purple-100 */
+    color: #7e22ce;
+    /* purple-700 */
+}
+
+.kpi-icon.pink {
+    background-color: #fce7f3;
+    /* pink-100 */
+    color: #be185d;
+    /* pink-700 */
+}
+
+.kpi-icon.blue {
+    background-color: #e0f2fe;
+    /* sky-100 */
+    color: #0369a1;
+    /* sky-700 */
+}
+
+.kpi-icon.green {
+    background-color: #d1fae5;
+    /* emerald-100 */
+    color: #047857;
+    /* emerald-700 */
+}
+
 .kpi-content {
     flex-grow: 1;
 }
@@ -179,6 +208,13 @@
 #addLineItem {
     width: 180px;
 }
+
+#addLineItem:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
 
 /* Filter Section */
 .filter-section {
