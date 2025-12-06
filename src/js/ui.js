@@ -616,4 +616,6 @@ document.addEventListener('DOMContentLoaded', () => {
         defaultSortHeader.setAttribute('aria-sort', currentSortDirection === 'asc' ? 'ascending' : 'descending');
     }
 
+
+
 });

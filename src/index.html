@@ -11,15 +11,23 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <!-- Phosphor Icons -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 </head>
 
 <body>
     <div class="login-container">
         <div class="login-card">
             <div class="logo-area">
-                <h1>SmartApp</h1>
+                <h1 style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                    <i class="ph ph-cube" style="color: var(--brand-color);"></i>
+                    <span style="color: var(--brand-color);">SmartApp</span>
+                </h1>
             </div>
             <form id="loginForm" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                <div id="errorMessage" class="error-message" role="alert" aria-live="assertive"></div>
                 <div class="input-group">
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" placeholder="Enter your email" required
@@ -38,10 +46,10 @@
                     <a href="#" class="forgot-password" role="link" aria-disabled="true">Forgot password?</a>
                 </div>
                 <button type="submit" class="btn btn-primary">Login</button>
-                <div id="errorMessage" class="error-message" role="alert" aria-live="assertive"></div>
             </form>
         </div>
     </div>
+    <script src="js/theme.js" type="module"></script>
     <script src="js/auth.js"></script>
     <script src="js/utils.js"></script>
 </body>

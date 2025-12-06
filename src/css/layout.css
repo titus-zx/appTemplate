@@ -35,11 +35,11 @@ body {
 }
 
 .logo-area {
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
 }
 
 .logo-area h1 {
-    color: var(--primary-color);
+    color: var(--brand-color);
     font-size: var(--font-size-xxl);
     font-weight: bold;
 }
@@ -146,7 +146,7 @@ body {
     min-width: 280px;
     max-width: 280px;
     flex-shrink: 0;
-    background-color: #f8f8f8;
+    background-color: var(--sidebar-bg);
     display: flex;
     flex-direction: column;
     padding: 0;
@@ -159,7 +159,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: var(--spacing-md) var(--spacing-lg);
-    background: #ffffff;
+    background: var(--sidebar-header-bg);
     border-bottom: 1px solid var(--border-color);
     margin: 0;
     height: 70px;
@@ -180,7 +180,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--text-primary);
+    background: var(--brand-color);
     color: #ffffff;
     border-radius: 8px;
     font-size: 1.1rem;
@@ -188,7 +188,7 @@ body {
 
 .sidebar-header .logo-text {
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--brand-color);
 }
 
 .sidebar-toggle {
@@ -197,7 +197,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f5f5f5;
+    background: var(--sidebar-hover-bg);
     border: none;
     border-radius: 6px;
     color: var(--text-secondary);
@@ -206,8 +206,8 @@ body {
 }
 
 .sidebar-toggle:hover {
-    background: #e5e5e5;
-    color: var(--text-primary);
+    background: var(--sidebar-active-bg);
+    color: var(--brand-color);
 }
 
 .main-nav {
@@ -274,8 +274,8 @@ body {
 }
 
 .main-nav a:hover {
-    background: #f5f5f5;
-    color: var(--text-primary);
+    background: var(--sidebar-hover-bg);
+    color: var(--sidebar-text);
 }
 
 .main-nav a:hover i {
@@ -283,8 +283,8 @@ body {
 }
 
 .main-nav a.active {
-    background: #ededed;
-    color: var(--text-primary);
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
     font-weight: 500;
 }
 
@@ -307,15 +307,15 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #f5f5f5;
-    color: var(--text-secondary);
+    background: var(--gradient-primary);
+    color: white;
     display: flex;
     justify-content: center;
     align-items: center;
     font-weight: 500;
     font-size: var(--font-size-base);
     flex-shrink: 0;
-    border: 1px solid var(--border-color);
+    border: none;
 }
 
 .user-profile .user-info {
@@ -360,8 +360,8 @@ body {
 }
 
 .icon-button:hover {
-    background-color: #f5f5f5;
-    color: var(--text-primary);
+    background-color: var(--sidebar-hover-bg);
+    color: var(--brand-color);
 }
 
 
@@ -427,7 +427,7 @@ body.sidebar-collapsed .sidebar-header {
 
 .main-header .module-title {
     font-size: var(--font-size-lg);
-    color: var(--text-primary);
+    color: var(--brand-color);
     margin: 0;
     font-weight: 600;
     display: flex;
@@ -436,7 +436,7 @@ body.sidebar-collapsed .sidebar-header {
 }
 
 .main-header .module-title i {
-    color: var(--primary-color);
+    color: var(--brand-color);
 }
 
 .main-header .module-subtitle {
@@ -588,7 +588,7 @@ body.sidebar-collapsed .sidebar-header {
 }
 
 .data-table th {
-    background-color: var(--hover-bg);
+    background-color: var(--background);
     font-weight: 600;
     color: var(--text-primary);
     cursor: pointer;
@@ -795,13 +795,13 @@ body.sidebar-collapsed .sidebar-header {
     align-items: center;
     padding: var(--spacing-sm) var(--spacing-lg);
     border-bottom: 1px solid var(--border-color);
-    background-color: var(--hover-bg);
+    background: var(--sidebar-bg);
     flex-shrink: 0;
 }
 
 .modal-header h2 {
     margin: 0;
-    color: var(--text-primary);
+    color: var(--brand-color);
     font-size: var(--font-size-base);
     font-weight: 600;
     display: flex;
@@ -810,13 +810,13 @@ body.sidebar-collapsed .sidebar-header {
 }
 
 .modal-header h2 i {
-    color: var(--primary-color);
+    color: var(--brand-color);
 }
 
 .close-button {
     background: none;
     border: none;
-    color: var(--text-secondary);
+    color: var(--brand-color);
     font-size: var(--font-size-xl);
     cursor: pointer;
     padding: var(--spacing-sm);
@@ -825,17 +825,19 @@ body.sidebar-collapsed .sidebar-header {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 32px;
+    height: 32px;
 }
 
 .close-button:hover {
-    background-color: var(--background);
-    color: var(--text-primary);
+    background-color: var(--sidebar-hover-bg);
+    color: var(--brand-color);
 }
 
 .save-button {
     background: none;
     border: none;
-    color: var(--primary-color);
+    color: var(--brand-color);
     font-size: var(--font-size-xl);
     cursor: pointer;
     padding: var(--spacing-sm);
@@ -844,11 +846,13 @@ body.sidebar-collapsed .sidebar-header {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 32px;
+    height: 32px;
 }
 
 .save-button:hover {
-    background-color: var(--background);
-    color: var(--primary-dark);
+    background-color: var(--sidebar-hover-bg);
+    color: var(--brand-color);
 }
 
 
@@ -925,7 +929,7 @@ body.sidebar-collapsed .sidebar-header {
 }
 
 .form-section-title i {
-    color: var(--primary-color);
+    color: var(--brand-color);
 }
 
 .form-section-header {
@@ -969,7 +973,7 @@ body.sidebar-collapsed .sidebar-header {
 }
 
 .input-group label i {
-    color: var(--primary-color);
+    color: var(--brand-color);
     font-size: 0.9rem;
 }
 
@@ -1112,13 +1116,13 @@ body.sidebar-collapsed .sidebar-header {
     flex-wrap: wrap;
     gap: var(--spacing-sm);
     padding: var(--spacing-sm);
-    background-color: var(--hover-bg);
+    background-color: var(--background);
     align-items: flex-end;
     transition: all var(--transition-speed) ease;
 }
 
 .line-item-row:hover {
-    background-color: var(--surface);
+    background-color: var(--sidebar-bg);
 }
 
 .line-item-field {
@@ -1146,7 +1150,7 @@ body.sidebar-collapsed .sidebar-header {
 
 .line-item-row input:focus {
     outline: none;
-    border-color: var(--primary-color);
+    border-color: var(--brand-color);
 }
 
 .line-item-row .remove-item-btn {
