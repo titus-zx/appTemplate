@@ -17,6 +17,12 @@ body {
     line-height: var(--line-height-base);
 }
 
+/* Hide mobile menu elements on desktop */
+.mobile-menu-toggle,
+.mobile-overlay {
+    display: none;
+}
+
 .login-container {
     display: flex;
     justify-content: center;
@@ -423,6 +429,8 @@ body.sidebar-collapsed .sidebar-header {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
+    align-items: flex-start;
+    justify-content: center;
 }
 
 .main-header .module-title {
@@ -571,7 +579,7 @@ body.sidebar-collapsed .sidebar-header {
 
 .table-wrapper {
     overflow-x: auto;
-    border-radius: var(--border-radius);
+    border-radius: 0;
 }
 
 .data-table {

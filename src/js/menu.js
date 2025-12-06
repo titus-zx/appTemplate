@@ -149,20 +149,85 @@
             const sidebarToggle = document.getElementById('sidebarToggle');
             if (sidebarToggle) {
                 sidebarToggle.addEventListener('click', () => {
-                    document.body.classList.toggle('sidebar-collapsed');
-                    const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+                    // On mobile, close the mobile menu
+                    if (window.innerWidth <= 767) {
+                        closeMobileMenu();
+                    } else {
+                        // On desktop, toggle sidebar collapse
+                        document.body.classList.toggle('sidebar-collapsed');
+                        const isCollapsed = document.body.classList.contains('sidebar-collapsed');
 
-                    // Update icon
-                    const icon = sidebarToggle.querySelector('i');
-                    if (icon) {
-                        icon.className = isCollapsed ? 'ph ph-caret-right' : 'ph ph-caret-left';
+                        // Update icon
+                        const icon = sidebarToggle.querySelector('i');
+                        if (icon) {
+                            icon.className = isCollapsed ? 'ph ph-caret-right' : 'ph ph-caret-left';
+                        }
                     }
                 });
             }
 
+            // Mobile Menu Functionality
+            initMobileMenu();
+
         } catch (error) {
             console.error('Error loading sidebar:', error);
         }
+    }
+
+    // Mobile Menu Functions
+    function initMobileMenu() {
+        // Create mobile menu toggle button
+        createMobileMenuButton();
+
+        // Handle overlay click to close menu
+        const overlay = document.getElementById('mobileOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', closeMobileMenu);
+        }
+
+        // Close menu when clicking on nav links
+        const navLinks = document.querySelectorAll('.sidebar a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Small delay to allow navigation to start
+                setTimeout(closeMobileMenu, 100);
+            });
+        });
+    }
+
+    function createMobileMenuButton() {
+        // Check if button already exists
+        if (document.querySelector('.mobile-menu-toggle')) {
+            return;
+        }
+
+        // Create hamburger button
+        const button = document.createElement('button');
+        button.className = 'mobile-menu-toggle';
+        button.setAttribute('aria-label', 'Toggle mobile menu');
+        button.innerHTML = `
+            <span></span>
+            <span></span>
+            <span></span>
+        `;
+
+        // Add click handler
+        button.addEventListener('click', toggleMobileMenu);
+
+        // Insert into header (find main-header or create container)
+        const header = document.querySelector('.main-header');
+        if (header) {
+            // Insert at the beginning of header
+            header.insertBefore(button, header.firstChild);
+        }
+    }
+
+    function toggleMobileMenu() {
+        document.body.classList.toggle('mobile-menu-open');
+    }
+
+    function closeMobileMenu() {
+        document.body.classList.remove('mobile-menu-open');
     }
 
     // Start loading the menu
