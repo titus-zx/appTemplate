@@ -311,6 +311,11 @@
     font-size: var(--font-size-sm);
 }
 
+.btn-sm.btn-secondary {
+    width: 200px;
+    min-width: 200px;
+}
+
 .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
