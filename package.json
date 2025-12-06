@@ -1,0 +1,12 @@
+{
+  "name": "apptemplate",
+  "version": "1.0.0",
+  "description": "Local development server for Firebase deployment",
+  "scripts": {
+    "start": "npx http-server src -p 8080 -o",
+    "serve": "npx http-server src -p 8080"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

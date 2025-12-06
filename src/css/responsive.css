@@ -1,0 +1,209 @@
+/* Media Queries */
+
+/* Mobile: 320px - 767px */
+@media (max-width: 767px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: var(--spacing-md);
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .sidebar-header {
+        padding: 0;
+        margin: 0;
+        border-bottom: none;
+    }
+
+    .sidebar-header .logo {
+        font-size: var(--font-size-lg);
+        padding: var(--spacing-xs);
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .user-profile {
+        display: none;
+    }
+
+    .main-header {
+        padding: var(--spacing-md);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+
+    .main-header .header-left {
+        width: 100%;
+    }
+
+    .main-header .module-title {
+        font-size: var(--font-size-xl);
+    }
+
+    .main-header .header-right {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .header-search {
+        order: 4;
+        width: 100%;
+        margin-top: var(--spacing-sm);
+    }
+
+    .header-search input {
+        width: 100%;
+    }
+
+    .kpi-section {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-section {
+        padding: var(--spacing-md);
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-md);
+    }
+
+    .section-header .btn {
+        width: 100%;
+    }
+
+    /* Card-based layout for table on mobile */
+    .data-grid table,
+    .data-grid thead,
+    .data-grid tbody,
+    .data-grid th,
+    .data-grid td,
+    .data-grid tr {
+        display: block;
+    }
+
+    .data-grid thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    .data-grid tr {
+        border: 1px solid var(--border-color);
+        margin-bottom: var(--spacing-md);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+    }
+
+    .data-grid td {
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+
+    .data-grid td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-left: var(--spacing-md);
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    .data-table td.actions {
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .pagination-section {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .pagination-info,
+    .pagination-controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: var(--spacing-md);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .line-item-row {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .line-item-row .remove-item-btn {
+        width: 100%;
+    }
+}
+
+/* Tablet: 768px - 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        padding: var(--spacing-md);
+    }
+
+    .kpi-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Desktop Large: 1440px+ */
+@media (min-width: 1440px) {
+    .kpi-section {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: 3fr 2fr 2fr 2fr auto auto;
+    }
+}
