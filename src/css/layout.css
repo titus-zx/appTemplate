@@ -1246,7 +1246,6 @@ body.sidebar-collapsed .main-nav a.active i {
 }
 
 .chart-controls {
-    margin-bottom: var(--spacing-lg);
     display: flex;
     justify-content: flex-end;
 }
