@@ -1,3 +1,50 @@
+# Module 2: Customer Management - Data Specification
+
+## Module Overview
+**Module Name**: Customer Management  
+**Module ID**: Module-2-Customers  
+**Purpose**: Manage customer information and relationships  
+**File**: [customers.html](file:///c:/Workspace/xapiens/appTemplate/src/customers.html)
+
+---
+
+## Menu Integration
+
+| Property | Value |
+|----------|-------|
+| **Display Name** | Customers |
+| **Menu Icon** | ph-users |
+| **Menu Section** | MAIN |
+| **Menu Order** | 3 |
+| **Header Title** | Customers |
+| **Header Subtitle** | Manage customer information |
+| **Page Identifier** | customers |
+| **File Name** | customers.html |
+
+### Generated Code
+
+**menu.html entry:**
+```html
+<li><a href="customers.html" data-page="customers" role="menuitem">
+        <i class="ph ph-users"></i>
+        <span>Customers</span>
+    </a></li>
+```
+
+**header.js entry:**
+```javascript
+'customers': { title: 'Customers', icon: 'ph-users' }
+```
+
+**HTML title:**
+```html
+<title>Customers - SmartApp</title>
+```
+
+---
+
+## 1. Main Table: Customer
+
 | No | Field Name | Data Type | Mandatory | Main View | Field Type | Description |
 |----|------------|-----------|-----------|-----------|------------|-------------|
 | 1 | **Customer Information** | title | - | - | - | Section header for customer details |

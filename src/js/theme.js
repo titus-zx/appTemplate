@@ -26,6 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <div style="width: 24px; height: 24px; background: #9333ea; border-radius: 6px;"></div>
                                 <span>Purple</span>
                             </button>
+                            <button class="theme-btn" data-theme="orange" style="background: #fff7ed; color: #f97316; padding: 1rem; border: 2px solid #ffedd5; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%;">
+                                <div style="width: 24px; height: 24px; background: #f97316; border-radius: 6px;"></div>
+                                <span>Orange</span>
+                            </button>
+                            <button class="theme-btn" data-theme="red" style="background: #fef2f2; color: #dc2626; padding: 1rem; border: 2px solid #fee2e2; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%;">
+                                <div style="width: 24px; height: 24px; background: #dc2626; border-radius: 6px;"></div>
+                                <span>Red</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -73,24 +81,35 @@ document.addEventListener('DOMContentLoaded', () => {
         themeBtns.forEach(btn => {
             const btnTheme = btn.dataset.theme;
             if (btnTheme === activeTheme) {
-                btn.style.borderColor = activeTheme === 'blue' ? '#3b82f6' :
-                    activeTheme === 'green' ? '#10b981' :
-                        activeTheme === 'purple' ? '#9333ea' : '#1f2937';
-                btn.style.boxShadow = '0 0 0 2px ' + (activeTheme === 'blue' ? '#dbeafe' :
-                    activeTheme === 'green' ? '#dcfce7' :
-                        activeTheme === 'purple' ? '#f3e8ff' : '#e5e7eb');
+                const borderColors = {
+                    'blue': '#3b82f6',
+                    'green': '#10b981',
+                    'purple': '#9333ea',
+                    'orange': '#f97316',
+                    'red': '#dc2626',
+                    '': '#1f2937'
+                };
+                const shadowColors = {
+                    'blue': '#dbeafe',
+                    'green': '#dcfce7',
+                    'purple': '#f3e8ff',
+                    'orange': '#ffedd5',
+                    'red': '#fee2e2',
+                    '': '#e5e7eb'
+                };
+                btn.style.borderColor = borderColors[activeTheme] || '#1f2937';
+                btn.style.boxShadow = '0 0 0 2px ' + (shadowColors[activeTheme] || '#e5e7eb');
                 btn.setAttribute('aria-pressed', 'true');
             } else {
-                btn.style.borderColor = activeTheme === 'blue' && btnTheme === 'blue' ? '#3b82f6' :
-                    btn.dataset.theme === 'blue' ? '#dbeafe' :
-                        btn.dataset.theme === 'green' ? '#dcfce7' :
-                            btn.dataset.theme === 'purple' ? '#f3e8ff' : '#e5e7eb';
-                // Reset to default styles
-                if (btn.dataset.theme === '') btn.style.borderColor = '#e5e7eb';
-                if (btn.dataset.theme === 'blue') btn.style.borderColor = '#dbeafe';
-                if (btn.dataset.theme === 'green') btn.style.borderColor = '#dcfce7';
-                if (btn.dataset.theme === 'purple') btn.style.borderColor = '#f3e8ff';
-
+                const defaultBorders = {
+                    '': '#e5e7eb',
+                    'blue': '#dbeafe',
+                    'green': '#dcfce7',
+                    'purple': '#f3e8ff',
+                    'orange': '#ffedd5',
+                    'red': '#fee2e2'
+                };
+                btn.style.borderColor = defaultBorders[btn.dataset.theme] || '#e5e7eb';
                 btn.style.boxShadow = 'none';
                 btn.setAttribute('aria-pressed', 'false');
             }

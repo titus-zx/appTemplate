@@ -118,3 +118,31 @@ body[data-theme="purple"] {
     --brand-color: #9333ea;
     /* purple-600 */
 }
+
+body[data-theme="orange"] {
+    --primary-color: #f97316;
+    --gradient-primary: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+    --background: #fff7ed;
+    /* orange-50 */
+    --sidebar-bg: #ffedd5;
+    /* orange-100 */
+    --sidebar-active-bg: #fed7aa;
+    /* orange-200 */
+    --sidebar-hover-bg: #fed7aa;
+    --brand-color: #f97316;
+    /* orange-500 */
+}
+
+body[data-theme="red"] {
+    --primary-color: #dc2626;
+    --gradient-primary: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --background: #fef2f2;
+    /* red-50 */
+    --sidebar-bg: #fee2e2;
+    /* red-100 */
+    --sidebar-active-bg: #fecaca;
+    /* red-200 */
+    --sidebar-hover-bg: #fecaca;
+    --brand-color: #dc2626;
+    /* red-600 */
+}

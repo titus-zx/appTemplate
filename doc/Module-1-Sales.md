@@ -1,3 +1,53 @@
+# Module 1: Sales Order Management - Data Specification
+
+## Module Overview
+**Module Name**: Sales Order Management  
+**Module ID**: Module-1-Sales  
+**Purpose**: Manage sales orders including order details, customer information, and line items  
+**File**: [sales.html](file:///c:/Workspace/xapiens/appTemplate/src/sales.html)
+
+---
+
+## Menu Integration
+
+| Property | Value |
+|----------|-------|
+| **Display Name** | Sales Orders |
+| **Menu Icon** | ph-shopping-cart |
+| **Menu Section** | MAIN |
+| **Menu Order** | 2 |
+| **Header Title** | Sales Orders |
+| **Header Subtitle** | Manage sales orders and transactions |
+| **Page Identifier** | sales |
+| **File Name** | sales.html |
+
+### Generated Code
+
+**menu.html entry:**
+```html
+<li><a href="sales.html" data-page="sales" role="menuitem">
+        <i class="ph ph-shopping-cart"></i>
+        <span>Sales Orders</span>
+    </a></li>
+```
+
+**header.js entry:**
+```javascript
+'sales': { title: 'Sales Orders', icon: 'ph-shopping-cart' }
+```
+
+**HTML title:**
+```html
+<title>Sales Orders - SmartApp</title>
+```
+
+---
+
+## 1. Main Table: Sales Order
+
+| No | Field Name | Data Type | Mandatory | Main View | Field Type | Description |
+|----|------------|-----------|-----------|-----------|------------|-------------|
+| 1 | **Order Information** | title | - | - | - | Section header for order details |
 | 2 | Order ID | text | N | Y | input (readonly) | Auto-generated unique identifier (format: SO-XXX) |
 | 3 | Status | text | Y | Y | combobox | Order status (Pending/Processing/Shipped/Delivered/Cancelled) |
 | 4 | Customer Name | text | Y | Y | input | Name of the customer placing the order |

@@ -161,6 +161,13 @@
     .kpi-section {
         grid-template-columns: 1fr;
         gap: var(--spacing-md);
+        padding: 0 var(--spacing-sm);
+        margin-bottom: var(--spacing-md) !important;
+    }
+
+    .charts-section {
+        margin: 0 var(--spacing-sm) !important;
+        margin-bottom: var(--spacing-md) !important;
     }
 
     .quick-actions-grid {
