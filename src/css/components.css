@@ -314,6 +314,14 @@
 .btn-sm.btn-secondary {
     width: 200px;
     min-width: 200px;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    opacity: 0.85;
+}
+
+.btn-sm.btn-secondary:hover {
+    opacity: 0.75;
 }
 
 .btn:disabled {
