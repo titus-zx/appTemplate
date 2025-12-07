@@ -85,16 +85,27 @@ Each module specification must include:
    - Purpose
    - File reference
 
-2. **Main Table Specification**
+2. **Menu Integration** ⭐ NEW
+   - Display Name
+   - Menu Icon (Phosphor Icons)
+   - Menu Section (MAIN/SETTINGS)
+   - Menu Order
+   - Header Title
+   - Header Subtitle
+   - Page Identifier
+   - File Name
+   - Generated code examples
+
+3. **Main Table Specification**
    - Complete field list with all columns
    - Field details subsection
    - Data type specifications
 
-3. **Child Tables** (if applicable)
+4. **Child Tables** (if applicable)
    - Separate table for each child entity
    - Relationship documentation
 
-4. **Relationships**
+5. **Relationships**
    - Parent-child relationships
    - Data integrity rules
 
@@ -583,6 +594,180 @@ All data table modules must be fully responsive:
 - Document complex logic
 - Use meaningful names
 - Keep code DRY (Don't Repeat Yourself)
+
+---
+
+## 14. Menu Integration
+
+### 14.1 Adding New Module to Menu
+
+When creating a new module, you **must** add a menu item to `src/menu.html`.
+
+#### Menu Item Structure
+```html
+<li><a href="[module-name].html" data-page="[module-name]" role="menuitem">
+        <i class="ph ph-[icon-name]"></i>
+        <span>[Display Name]</span>
+    </a></li>
+```
+
+#### Example: Adding Products Module
+```html
+<li><a href="products.html" data-page="products" role="menuitem">
+        <i class="ph ph-package"></i>
+        <span>Products</span>
+    </a></li>
+```
+
+#### Menu Placement
+- **MAIN Section**: For core business modules (Sales, Customers, Products, etc.)
+- **SETTINGS Section**: For configuration and system modules
+
+#### Required Attributes
+- `href`: Link to module HTML file (e.g., `customers.html`)
+- `data-page`: Page identifier for active state (e.g., `customers`)
+- `role="menuitem"`: Accessibility attribute
+
+#### Icon Selection
+Use Phosphor Icons (https://phosphoricons.com/):
+- **Dashboard**: `ph-chart-line`
+- **Sales**: `ph-shopping-cart`
+- **Customers**: `ph-users`
+- **Products**: `ph-package`
+- **Reports**: `ph-file-text`
+- **Settings**: `ph-gear`
+
+### 14.2 Header Title Updates
+
+The header title is automatically updated by `js/header.js` based on the current page.
+
+#### Header Configuration
+The header displays:
+- **Icon**: Phosphor icon matching the menu
+- **Title**: Module display name
+
+#### Page Title Mapping
+Edit `js/header.js` to add new page titles:
+
+```javascript
+const pageTitles = {
+    'home': { title: 'Dashboard', icon: 'ph-chart-line' },
+    'sales': { title: 'Sales Orders', icon: 'ph-shopping-cart' },
+    'customers': { title: 'Customers', icon: 'ph-users' },
+    'products': { title: 'Products', icon: 'ph-package' },
+    // Add new module here
+};
+```
+
+#### Example: Adding Products Module
+```javascript
+'products': { title: 'Products', icon: 'ph-package' }
+```
+
+### 14.3 Active Menu State
+
+The menu automatically highlights the active page using the `data-page` attribute.
+
+#### How It Works
+1. `menu.js` loads the menu HTML
+2. Detects current page from URL
+3. Adds `.active` class to matching menu item
+4. Updates header title and icon
+
+#### CSS Styling
+Active menu items use:
+```css
+.nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+```
+
+### 14.4 Menu Integration Checklist
+
+When adding a new module, complete these steps:
+
+- [ ] **1. Create module HTML file** (e.g., `products.html`)
+- [ ] **2. Add menu item to `menu.html`**
+  - Use correct href (module filename)
+  - Set data-page attribute
+  - Choose appropriate Phosphor icon
+  - Add to correct section (MAIN or SETTINGS)
+- [ ] **3. Update `js/header.js`**
+  - Add page title mapping
+  - Use same icon as menu
+- [ ] **4. Test navigation**
+  - Click menu item
+  - Verify active state
+  - Check header title updates
+  - Test on mobile
+
+### 14.5 Menu Best Practices
+
+**Icon Consistency**
+- Use the same icon in menu and header
+- Choose icons that represent the module function
+- Avoid similar icons for different modules
+
+**Display Names**
+- Keep names concise (1-2 words)
+- Use title case (e.g., "Sales Orders")
+- Match the module's primary purpose
+
+**Menu Order**
+- Place most-used modules first
+- Group related modules together
+- Maintain logical workflow order
+
+**Mobile Considerations**
+- Menu collapses to hamburger on mobile
+- Icons help with recognition
+- Keep display names short
+
+### 14.6 Example: Complete Module Integration
+
+**Step 1: Create `inventory.html`**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Inventory - SmartApp</title>
+    <!-- ... standard head content ... -->
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-container"></div>
+        <main class="main-content" role="main">
+            <div class="main-header-container"></div>
+            <script src="js/header.js"></script>
+            <!-- Module content -->
+        </main>
+    </div>
+    <!-- Scripts -->
+</body>
+</html>
+```
+
+**Step 2: Add to `menu.html`**
+```html
+<li><a href="inventory.html" data-page="inventory" role="menuitem">
+        <i class="ph ph-warehouse"></i>
+        <span>Inventory</span>
+    </a></li>
+```
+
+**Step 3: Update `js/header.js`**
+```javascript
+const pageTitles = {
+    // ... existing entries ...
+    'inventory': { title: 'Inventory', icon: 'ph-warehouse' }
+};
+```
+
+**Step 4: Test**
+- Navigate to inventory.html
+- Verify menu highlights "Inventory"
+- Check header shows "Inventory" with warehouse icon
 
 ---
 

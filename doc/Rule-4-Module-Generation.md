@@ -258,7 +258,8 @@ Before testing a new module, verify:
 - [ ] Primary button is 200px width
 - [ ] Table rows are 40px height
 - [ ] Modals use `.show` class
-- [ ] Menu.html updated with new module link
+- [ ] **Menu item added to menu.html** (see Module-Spec-Rules.md Section 14)
+- [ ] **Header title added to js/header.js** (see Module-Spec-Rules.md Section 14.2)
 - [ ] Data service added to data.js
 
 ## Reference Documentation

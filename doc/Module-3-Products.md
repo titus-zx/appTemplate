@@ -8,6 +8,41 @@
 
 ---
 
+## Menu Integration
+
+| Property | Value |
+|----------|-------|
+| **Display Name** | Products |
+| **Menu Icon** | ph-package |
+| **Menu Section** | MAIN |
+| **Menu Order** | 4 |
+| **Header Title** | Products |
+| **Header Subtitle** | Manage product catalog and inventory |
+| **Page Identifier** | products |
+| **File Name** | products.html |
+
+### Generated Code
+
+**menu.html entry:**
+```html
+<li><a href="products.html" data-page="products" role="menuitem">
+        <i class="ph ph-package"></i>
+        <span>Products</span>
+    </a></li>
+```
+
+**header.js entry:**
+```javascript
+'products': { title: 'Products', icon: 'ph-package' }
+```
+
+**HTML title:**
+```html
+<title>Products - SmartApp</title>
+```
+
+---
+
 ## 1. Main Table: Product
 
 | No | Field Name | Data Type | Mandatory | Main View | Field Type | Description |

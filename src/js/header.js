@@ -67,6 +67,14 @@
                 icon: 'ph-shopping-cart',
                 title: 'Sales Orders'
             },
+            'customers': {
+                icon: 'ph-users',
+                title: 'Customers'
+            },
+            'products': {
+                icon: 'ph-package',
+                title: 'Products'
+            },
             'index': {
                 icon: 'ph-chart-line',
                 title: 'Dashboard'

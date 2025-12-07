@@ -8,6 +8,41 @@
 
 ---
 
+## Menu Integration
+
+| Property | Value |
+|----------|-------|
+| **Display Name** | Dashboard |
+| **Menu Icon** | ph-chart-line |
+| **Menu Section** | MAIN |
+| **Menu Order** | 1 |
+| **Header Title** | Dashboard |
+| **Header Subtitle** | - |
+| **Page Identifier** | home |
+| **File Name** | home.html |
+
+### Generated Code
+
+**menu.html entry:**
+```html
+<li><a href="home.html" data-page="home" role="menuitem">
+        <i class="ph ph-chart-line"></i>
+        <span>Dashboard</span>
+    </a></li>
+```
+
+**header.js entry:**
+```javascript
+'home': { title: 'Dashboard', icon: 'ph-chart-line' }
+```
+
+**HTML title:**
+```html
+<title>Dashboard - SmartApp</title>
+```
+
+---
+
 ## 1. KPI Cards Section
 
 | No | Field Name | Data Type | Mandatory | Main View | Field Type | Description |

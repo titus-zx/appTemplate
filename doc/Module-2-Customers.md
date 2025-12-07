@@ -1,15 +1,3 @@
-# Module 2: Customer Management - Data Specification
-
-## Module Overview
-**Module Name**: Customer Management  
-**Module ID**: Module-2-Customers  
-**Purpose**: Manage customer information and contact details  
-**File**: customers.html (to be implemented)
-
----
-
-## 1. Main Table: Customer
-
 | No | Field Name | Data Type | Mandatory | Main View | Field Type | Description |
 |----|------------|-----------|-----------|-----------|------------|-------------|
 | 1 | **Customer Information** | title | - | - | - | Section header for customer details |

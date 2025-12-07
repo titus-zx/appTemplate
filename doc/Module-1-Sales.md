@@ -1,18 +1,3 @@
-# Module 1: Sales Order - Data Specification
-
-## Module Overview
-**Module Name**: Sales Order Management  
-**Module ID**: Module-1-Sales  
-**Purpose**: Manage sales orders including order information and line items  
-**File**: [sales.html](file:///c:/Workspace/xapiens/appTemplate/src/sales.html)
-
----
-
-## 1. Main Table: Sales Order
-
-| No | Field Name | Data Type | Mandatory | Main View | Field Type | Description |
-|----|------------|-----------|-----------|-----------|------------|-------------|
-| 1 | **Order Information** | title | - | - | - | Section header for order details |
 | 2 | Order ID | text | N | Y | input (readonly) | Auto-generated unique identifier (format: SO-XXX) |
 | 3 | Status | text | Y | Y | combobox | Order status (Pending/Processing/Shipped/Delivered/Cancelled) |
 | 4 | Customer Name | text | Y | Y | input | Name of the customer placing the order |
