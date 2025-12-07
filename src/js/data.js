@@ -259,3 +259,198 @@ export const customerService = {
     }
 };
 
+
+// Product Service
+const generateMockProducts = () => {
+    return [
+        {
+            id: 'PR-001',
+            productName: 'Laptop Dell XPS 15',
+            category: 'Electronics',
+            sku: 'LAPTOP-DELL-XPS15',
+            price: 15000000,
+            stockQuantity: 25,
+            status: 'Active',
+            description: 'High-performance laptop with 15-inch display',
+            supplier: 'PT Elektronik Jaya',
+            reorderLevel: 10,
+            notes: 'Popular model, maintain stock levels',
+            createdAt: new Date('2024-01-15').toISOString(),
+            updatedAt: new Date('2024-01-15').toISOString()
+        },
+        {
+            id: 'PR-002',
+            productName: 'Cotton T-Shirt Blue',
+            category: 'Clothing',
+            sku: 'TSHIRT-BLU-M',
+            price: 150000,
+            stockQuantity: 50,
+            status: 'Active',
+            description: '100% cotton, medium size',
+            supplier: 'CV Tekstil Indonesia',
+            reorderLevel: 20,
+            notes: '',
+            createdAt: new Date('2024-02-01').toISOString(),
+            updatedAt: new Date('2024-02-01').toISOString()
+        },
+        {
+            id: 'PR-003',
+            productName: 'Organic Coffee Beans 1kg',
+            category: 'Food',
+            sku: 'COFFEE-ORG-1KG',
+            price: 250000,
+            stockQuantity: 8,
+            status: 'Active',
+            description: 'Premium organic coffee beans',
+            supplier: 'PT Kopi Nusantara',
+            reorderLevel: 15,
+            notes: 'Low stock - reorder soon',
+            createdAt: new Date('2024-03-10').toISOString(),
+            updatedAt: new Date('2024-03-10').toISOString()
+        },
+        {
+            id: 'PR-004',
+            productName: 'Programming Book - Python',
+            category: 'Books',
+            sku: 'BOOK-PY-101',
+            price: 350000,
+            stockQuantity: 30,
+            status: 'Active',
+            description: 'Complete Python programming guide',
+            supplier: 'Toko Buku Ilmu',
+            reorderLevel: 10,
+            notes: '',
+            createdAt: new Date('2024-04-05').toISOString(),
+            updatedAt: new Date('2024-04-05').toISOString()
+        },
+        {
+            id: 'PR-005',
+            productName: 'Wireless Mouse',
+            category: 'Electronics',
+            sku: 'MOUSE-WL-BLK',
+            price: 200000,
+            stockQuantity: 100,
+            status: 'Active',
+            description: 'Ergonomic wireless mouse',
+            supplier: 'PT Elektronik Jaya',
+            reorderLevel: 25,
+            notes: '',
+            createdAt: new Date('2024-05-12').toISOString(),
+            updatedAt: new Date('2024-05-12').toISOString()
+        },
+        {
+            id: 'PR-006',
+            productName: 'Denim Jeans',
+            category: 'Clothing',
+            sku: 'JEANS-DEN-L',
+            price: 450000,
+            stockQuantity: 5,
+            status: 'Inactive',
+            description: 'Classic denim jeans, large size',
+            supplier: 'CV Tekstil Indonesia',
+            reorderLevel: 10,
+            notes: 'Discontinued model',
+            createdAt: new Date('2024-06-20').toISOString(),
+            updatedAt: new Date('2024-06-20').toISOString()
+        },
+        {
+            id: 'PR-007',
+            productName: 'Green Tea Pack',
+            category: 'Food',
+            sku: 'TEA-GRN-100',
+            price: 75000,
+            stockQuantity: 40,
+            status: 'Active',
+            description: 'Premium green tea, 100 bags',
+            supplier: 'PT Kopi Nusantara',
+            reorderLevel: 20,
+            notes: '',
+            createdAt: new Date('2024-07-08').toISOString(),
+            updatedAt: new Date('2024-07-08').toISOString()
+        },
+        {
+            id: 'PR-008',
+            productName: 'Novel - Fiction',
+            category: 'Books',
+            sku: 'BOOK-FIC-001',
+            price: 120000,
+            stockQuantity: 0,
+            status: 'Discontinued',
+            description: 'Bestselling fiction novel',
+            supplier: 'Toko Buku Ilmu',
+            reorderLevel: 5,
+            notes: 'Out of print',
+            createdAt: new Date('2024-08-15').toISOString(),
+            updatedAt: new Date('2024-08-15').toISOString()
+        }
+    ];
+};
+
+export const productService = {
+    getAllProducts: () => {
+        let products = getLocalStorageItem('products');
+        if (!products || products.length === 0) {
+            products = generateMockProducts();
+            setLocalStorageItem('products', products);
+        }
+        return products;
+    },
+
+    getProductById: (id) => {
+        const products = productService.getAllProducts();
+        return products.find(p => p.id === id);
+    },
+
+    createProduct: (productData) => {
+        const products = productService.getAllProducts();
+
+        if (products.some(p => p.sku === productData.sku)) {
+            throw new Error('SKU already exists');
+        }
+
+        const newProduct = {
+            ...productData,
+            id: `PR-${(products.length + 1).toString().padStart(3, '0')}`,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        };
+
+        products.push(newProduct);
+        setLocalStorageItem('products', products);
+        return newProduct;
+    },
+
+    updateProduct: (productData) => {
+        const products = productService.getAllProducts();
+        const index = products.findIndex(p => p.id === productData.id);
+
+        if (index === -1) {
+            throw new Error('Product not found');
+        }
+
+        if (products.some(p => p.sku === productData.sku && p.id !== productData.id)) {
+            throw new Error('SKU already exists');
+        }
+
+        products[index] = {
+            ...productData,
+            createdAt: products[index].createdAt,
+            updatedAt: new Date().toISOString()
+        };
+
+        setLocalStorageItem('products', products);
+        return products[index];
+    },
+
+    deleteProduct: (id) => {
+        const products = productService.getAllProducts();
+        const filteredProducts = products.filter(p => p.id !== id);
+
+        if (filteredProducts.length === products.length) {
+            return false;
+        }
+
+        setLocalStorageItem('products', filteredProducts);
+        return true;
+    }
+};

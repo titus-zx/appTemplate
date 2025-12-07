@@ -1201,6 +1201,7 @@ body.sidebar-collapsed .main-nav a.active i {
     font-size: var(--font-size-sm);
     font-weight: 500;
     color: var(--text-secondary);
+    padding: var(--spacing-xs) var(--spacing-sm);
 }
 
 .line-item-row input[type="text"],
