@@ -11,7 +11,6 @@ export function setLocalStorageItem(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
 }
 
-// Sample Data Structure for Sales Orders
 // Sample Data Generator
 const generateMockOrders = () => {
     const orders = [];
@@ -25,10 +24,33 @@ const generateMockOrders = () => {
     const statuses = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
     const customers = ["Budi Santoso", "Siti Nurhaliza", "Ahmad Wijaya", "Dewi Lestari", "Rina Kurnia", "Eko Prasetyo"];
 
-    // Generate orders for December 2024 (and some for Jan 2025)
+    // Generate orders for December 2023 (previous period for comparison)
     for (let day = 1; day <= 31; day++) {
-        // Generate 1-3 orders per day to vary the line chart
-        const ordersPerDay = Math.floor(Math.random() * 3) + 1;
+        // Generate 5-12 orders per day for previous year (slightly less than current)
+        const ordersPerDay = Math.floor(Math.random() * 8) + 5; // 5-12 orders
+
+        for (let i = 0; i < ordersPerDay; i++) {
+            const dateStr = `2023-12-${day.toString().padStart(2, '0')}`;
+            const randomProduct = products[Math.floor(Math.random() * products.length)];
+            const quantity = Math.floor(Math.random() * 3) + 1;
+
+            orders.push({
+                id: `SO-${orders.length + 1001}`,
+                customerName: customers[Math.floor(Math.random() * customers.length)],
+                orderDate: dateStr,
+                totalAmount: randomProduct.price * quantity,
+                status: statuses[Math.floor(Math.random() * statuses.length)],
+                items: [{ product: randomProduct.name, quantity: quantity, price: randomProduct.price }],
+                createdAt: new Date(dateStr).toISOString(),
+                updatedAt: new Date(dateStr).toISOString()
+            });
+        }
+    }
+
+    // Generate orders for December 2024 (current period)
+    for (let day = 1; day <= 31; day++) {
+        // Generate 5-15 orders per day to vary the line chart
+        const ordersPerDay = Math.floor(Math.random() * 11) + 5; // 5-15 orders
 
         for (let i = 0; i < ordersPerDay; i++) {
             const dateStr = `2024-12-${day.toString().padStart(2, '0')}`;
@@ -54,8 +76,7 @@ const initialSalesOrders = generateMockOrders();
 
 
 // Initialize sales orders in localStorage if not already present
-// Initialize sales orders in localStorage if not already present
-const DATA_VERSION = 'v1.4'; // Increment this to force data reset
+const DATA_VERSION = 'v1.7'; // Increment this to force data reset
 export function initializeSalesOrders() {
     const storedVersion = localStorage.getItem('dataVersion');
     if (!localStorage.getItem('salesOrders') || storedVersion !== DATA_VERSION) {

@@ -101,12 +101,22 @@ export const initDashboardCharts = () => {
             data: {
                 labels: [],
                 datasets: [{
-                    label: 'Orders',
+                    label: 'Current Period',
                     data: [],
                     borderColor: '#3b82f6',
                     backgroundColor: 'rgba(59, 130, 246, 0.1)',
                     tension: 0.4,
-                    fill: true
+                    fill: true,
+                    borderWidth: 2
+                }, {
+                    label: 'Previous Period',
+                    data: [],
+                    borderColor: '#94a3b8',
+                    backgroundColor: 'transparent',
+                    tension: 0.4,
+                    fill: false,
+                    borderWidth: 2,
+                    borderDash: [5, 5]  // Dashed line
                 }]
             },
             options: {
@@ -182,7 +192,25 @@ const updateCharts = () => {
         dailyCounts[day - 1]++;
     });
 
+    // Calculate previous period (same month, previous year)
+    const prevYear = selectedYear - 1;
+    const prevMonthOrders = allOrders.filter(order => {
+        const orderDate = new Date(order.orderDate);
+        return orderDate.getMonth() === selectedMonth && orderDate.getFullYear() === prevYear;
+    });
+
+    const prevDaysInMonth = new Date(prevYear, selectedMonth + 1, 0).getDate();
+    const prevDailyCounts = new Array(daysInMonth).fill(0);
+
+    prevMonthOrders.forEach(order => {
+        const day = new Date(order.orderDate).getDate();
+        if (day <= daysInMonth) {  // Only include if day exists in current month
+            prevDailyCounts[day - 1]++;
+        }
+    });
+
     lineChartInstance.data.labels = lineLabels;
     lineChartInstance.data.datasets[0].data = dailyCounts;
+    lineChartInstance.data.datasets[1].data = prevDailyCounts;
     lineChartInstance.update();
 };
