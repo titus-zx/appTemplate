@@ -1,1 +1,1 @@
-cd src && npx http-server -p 8080 -o
+cd src && npx http-server -p 3000 -o

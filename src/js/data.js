@@ -15,11 +15,11 @@ export function setLocalStorageItem(key, value) {
 const generateMockOrders = () => {
     const orders = [];
     const products = [
-        { name: "Product A", price: 625000 },
-        { name: "Product B", price: 750000 },
-        { name: "Product C", price: 100167 },
-        { name: "Product D", price: 2500000 },
-        { name: "Product E", price: 150000 }
+        { name: "Product A", price: 625000, category: "Electronics" },
+        { name: "Product B", price: 750000, category: "Clothing" },
+        { name: "Product C", price: 100167, category: "Food" },
+        { name: "Product D", price: 2500000, category: "Electronics" },
+        { name: "Product E", price: 150000, category: "Books" }
     ];
     const statuses = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
     const customers = ["Budi Santoso", "Siti Nurhaliza", "Ahmad Wijaya", "Dewi Lestari", "Rina Kurnia", "Eko Prasetyo"];
@@ -40,7 +40,7 @@ const generateMockOrders = () => {
                 orderDate: dateStr,
                 totalAmount: randomProduct.price * quantity,
                 status: statuses[Math.floor(Math.random() * statuses.length)],
-                items: [{ product: randomProduct.name, quantity: quantity, price: randomProduct.price }],
+                items: [{ product: randomProduct.name, quantity: quantity, price: randomProduct.price, category: randomProduct.category }],
                 createdAt: new Date(dateStr).toISOString(),
                 updatedAt: new Date(dateStr).toISOString()
             });
@@ -63,7 +63,7 @@ const generateMockOrders = () => {
                 orderDate: dateStr,
                 totalAmount: randomProduct.price * quantity,
                 status: statuses[Math.floor(Math.random() * statuses.length)],
-                items: [{ product: randomProduct.name, quantity: quantity, price: randomProduct.price }],
+                items: [{ product: randomProduct.name, quantity: quantity, price: randomProduct.price, category: randomProduct.category }],
                 createdAt: new Date(dateStr).toISOString(),
                 updatedAt: new Date(dateStr).toISOString()
             });
@@ -76,7 +76,7 @@ const initialSalesOrders = generateMockOrders();
 
 
 // Initialize sales orders in localStorage if not already present
-const DATA_VERSION = 'v1.7'; // Increment this to force data reset
+const DATA_VERSION = 'v1.8'; // Increment this to force data reset
 export function initializeSalesOrders() {
     const storedVersion = localStorage.getItem('dataVersion');
     if (!localStorage.getItem('salesOrders') || storedVersion !== DATA_VERSION) {

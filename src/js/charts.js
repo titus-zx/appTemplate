@@ -3,6 +3,8 @@ import { salesOrderService } from './data.js';
 
 let pieChartInstance = null;
 let lineChartInstance = null;
+let categoryPieChartInstance = null;
+let categoryStackedBarChartInstance = null;
 
 export const initDashboardCharts = () => {
     const chartMonthSelect = document.getElementById('chartMonth');
@@ -214,3 +216,229 @@ const updateCharts = () => {
     lineChartInstance.data.datasets[1].data = prevDailyCounts;
     lineChartInstance.update();
 };
+
+// Category Charts Initialization
+export const initCategoryCharts = () => {
+    const chartMonthCategorySelect = document.getElementById('chartMonthCategory');
+    const orderCategoryCanvas = document.getElementById('orderCategoryChart');
+    const dailyCategoryCanvas = document.getElementById('dailyCategoryChart');
+
+    if (!chartMonthCategorySelect || !orderCategoryCanvas || !dailyCategoryCanvas) return;
+
+    // Populate Month Select based on available data
+    const populateMonthSelect = () => {
+        const allOrders = salesOrderService.getAllOrders();
+
+        // Get unique Month-Year combinations
+        const dates = new Set();
+        allOrders.forEach(order => {
+            const d = new Date(order.orderDate);
+            dates.add(`${d.getMonth()}-${d.getFullYear()}`);
+        });
+
+        // Convert to array and sort descending (latest first)
+        const sortedDates = Array.from(dates).map(str => {
+            const [month, year] = str.split('-').map(Number);
+            return { month, year };
+        }).sort((a, b) => {
+            if (a.year !== b.year) return b.year - a.year;
+            return b.month - a.month;
+        });
+
+        // Clear existing options
+        chartMonthCategorySelect.innerHTML = '';
+
+        const monthNames = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+
+        if (sortedDates.length === 0) {
+            // Fallback if no data
+            const now = new Date();
+            const option = document.createElement('option');
+            option.value = `${now.getMonth()}-${now.getFullYear()}`;
+            option.textContent = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+            chartMonthCategorySelect.appendChild(option);
+        } else {
+            sortedDates.forEach(({ month, year }) => {
+                const option = document.createElement('option');
+                option.value = `${month}-${year}`;
+                option.textContent = `${monthNames[month]} ${year}`;
+                chartMonthCategorySelect.appendChild(option);
+            });
+        }
+    };
+
+    populateMonthSelect();
+
+    // Chart Options
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    pointStyle: 'rect',
+                    padding: 20
+                }
+            }
+        }
+    };
+
+    // Initialize Category Pie Chart
+    categoryPieChartInstance = new Chart(orderCategoryCanvas, {
+        type: 'pie',
+        data: {
+            labels: [],
+            datasets: [{
+                data: [],
+                backgroundColor: [
+                    '#fde68a', // Amber-200 for Electronics
+                    '#e9d5ff', // Purple-200 for Clothing
+                    '#bbf7d0', // Green-200 for Food
+                    '#bae6fd'  // Sky-200 for Books
+                ]
+            }]
+        },
+        options: commonOptions
+    });
+
+    // Initialize Stacked Bar Chart
+    categoryStackedBarChartInstance = new Chart(dailyCategoryCanvas, {
+        type: 'bar',
+        data: {
+            labels: [],
+            datasets: [
+                {
+                    label: 'Electronics',
+                    data: [],
+                    backgroundColor: '#fde68a',
+                    borderColor: '#fbbf24',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Clothing',
+                    data: [],
+                    backgroundColor: '#e9d5ff',
+                    borderColor: '#c084fc',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Food',
+                    data: [],
+                    backgroundColor: '#bbf7d0',
+                    borderColor: '#4ade80',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Books',
+                    data: [],
+                    backgroundColor: '#bae6fd',
+                    borderColor: '#38bdf8',
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                x: {
+                    stacked: true
+                },
+                y: {
+                    stacked: true,
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+
+    updateCategoryCharts();
+
+    // Event Listener
+    chartMonthCategorySelect.addEventListener('change', updateCategoryCharts);
+};
+
+const updateCategoryCharts = () => {
+    const chartMonthCategorySelect = document.getElementById('chartMonthCategory');
+    if (!chartMonthCategorySelect || !categoryPieChartInstance || !categoryStackedBarChartInstance) return;
+
+    if (!chartMonthCategorySelect.value) return;
+
+    const [selectedMonth, selectedYear] = chartMonthCategorySelect.value.split('-').map(Number);
+
+    const allOrders = salesOrderService.getAllOrders();
+
+    // Filter orders by month/year
+    const monthlyOrders = allOrders.filter(order => {
+        const orderDate = new Date(order.orderDate);
+        return orderDate.getMonth() === selectedMonth && orderDate.getFullYear() === selectedYear;
+    });
+
+    // 1. Prepare Category Pie Chart Data
+    const categoryCounts = {};
+    monthlyOrders.forEach(order => {
+        // Get category from order items
+        if (order.items && order.items.length > 0) {
+            const category = order.items[0].category;
+            if (category) {
+                categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+            }
+        }
+    });
+
+    const pieLabels = Object.keys(categoryCounts);
+    const pieData = Object.values(categoryCounts);
+
+    // Define category colors (matching pastel 200-series from Order by Status)
+    const categoryColors = {
+        'Electronics': '#fde68a',
+        'Clothing': '#e9d5ff',
+        'Food': '#bbf7d0',
+        'Books': '#bae6fd'
+    };
+
+    const backgroundColors = pieLabels.map(category => categoryColors[category] || '#cbd5e1');
+
+    categoryPieChartInstance.data.labels = pieLabels;
+    categoryPieChartInstance.data.datasets[0].data = pieData;
+    categoryPieChartInstance.data.datasets[0].backgroundColor = backgroundColors;
+    categoryPieChartInstance.update();
+
+    // 2. Prepare Stacked Bar Chart Data (Daily Orders by Category)
+    const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+    const lineLabels = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+
+    // Initialize daily counts for each category
+    const categories = ['Electronics', 'Clothing', 'Food', 'Books'];
+    const dailyCategoryCounts = {};
+    categories.forEach(cat => {
+        dailyCategoryCounts[cat] = new Array(daysInMonth).fill(0);
+    });
+
+    // Count orders by day and category
+    monthlyOrders.forEach(order => {
+        const day = new Date(order.orderDate).getDate();
+        if (order.items && order.items.length > 0) {
+            const category = order.items[0].category;
+            if (category && dailyCategoryCounts[category]) {
+                dailyCategoryCounts[category][day - 1]++;
+            }
+        }
+    });
+
+    // Update chart data
+    categoryStackedBarChartInstance.data.labels = lineLabels;
+    categoryStackedBarChartInstance.data.datasets[0].data = dailyCategoryCounts['Electronics'];
+    categoryStackedBarChartInstance.data.datasets[1].data = dailyCategoryCounts['Clothing'];
+    categoryStackedBarChartInstance.data.datasets[2].data = dailyCategoryCounts['Food'];
+    categoryStackedBarChartInstance.data.datasets[3].data = dailyCategoryCounts['Books'];
+    categoryStackedBarChartInstance.update();
+};
+

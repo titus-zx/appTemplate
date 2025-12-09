@@ -110,6 +110,31 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Category Charts Section -->
+            <section class="charts-section" aria-label="Category Charts">
+                <div class="chart-controls">
+                    <div class="input-group">
+                        <select id="chartMonthCategory" class="form-select">
+                            <!-- Options will be populated by JS -->
+                        </select>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-container chart-container-pie">
+                        <h3>Orders by Category</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="orderCategoryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container chart-container-line">
+                        <h3>Daily Orders by Category</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="dailyCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 
