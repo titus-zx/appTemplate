@@ -4,7 +4,7 @@
 **Module Name**: Sales Order Management  
 **Module ID**: Module-1-Sales  
 **Purpose**: Manage sales orders including order details, customer information, and line items  
-**File**: [sales.html](file:///c:/Workspace/xapiens/appTemplate/src/sales.html)
+**File**: [sales.html](../src/sales.html)
 
 ---
 

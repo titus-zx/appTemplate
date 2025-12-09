@@ -6,7 +6,9 @@ This checklist provides a quick reference for generating new modules. **Always f
 
 1. **[Rule-1-Module-Template.md](Rule-1-Module-Template.md)** - Standard HTML structure and template
 2. **[Rule-2-Component-Patterns.md](Rule-2-Component-Patterns.md)** - Component patterns and CSS classes
-3. **This Checklist** - Critical points and common mistakes to avoid
+3. **[Rule-3-JavaScript-Pattern.md](Rule-3-JavaScript-Pattern.md)** - JavaScript and modal patterns
+4. **[Rule-4-CSS-Pattern.md](Rule-4-CSS-Pattern.md)** - CSS organization and best practices
+5. **This Checklist** - Critical points and common mistakes to avoid
 
 **Purpose:** This document highlights the most critical requirements and common pitfalls to prevent issues during module generation.
 
@@ -244,6 +246,7 @@ export const [module]Service = {
 
 Before testing a new module, verify:
 
+### HTML & Structure
 - [ ] HTML head has all 5 CSS files in correct order
 - [ ] Phosphor Icons loaded via CSS link (not script)
 - [ ] `sidebar-container` div present
@@ -254,10 +257,21 @@ Before testing a new module, verify:
 - [ ] `type="module"` on theme.js, data.js, and module script
 - [ ] Toast container div at end
 - [ ] Module uses `.module-section` class
+
+### CSS & Styling
+- [ ] All media queries are in `responsive.css` (NOT in layout.css or components.css)
+- [ ] Using CSS variables for all values (no hardcoded colors, spacing, etc.)
+- [ ] Using standard breakpoints (767px, 768px, 1023px, 1440px)
+- [ ] Using generic class names (not module-specific)
+- [ ] No deep CSS nesting (max 2-3 levels)
+
+### Components & Layout
 - [ ] Filter grid uses 3:2:2:2 ratio
 - [ ] Primary button is 200px width
 - [ ] Table rows are 40px height
-- [ ] Modals use `.show` class
+- [ ] Modals use `.show` class (NOT `.active`)
+
+### Integration
 - [ ] **Menu item added to menu.html** (see Module-Spec-Rules.md Section 14)
 - [ ] **Header title added to js/header.js** (see Module-Spec-Rules.md Section 14.2)
 - [ ] Data service added to data.js
@@ -269,6 +283,7 @@ Before testing a new module, verify:
 2. **[Rule-1-Module-Template.md](Rule-1-Module-Template.md)** - Standard HTML structure template
 3. **[Rule-2-Component-Patterns.md](Rule-2-Component-Patterns.md)** - Component patterns and CSS usage
 4. **[Rule-3-JavaScript-Pattern.md](Rule-3-JavaScript-Pattern.md)** - Modal implementation pattern
+5. **[Rule-5-CSS-Pattern.md](Rule-5-CSS-Pattern.md)** - CSS organization and best practices
 
 ### Reference Implementation Files
 - **HTML Template**: `customers.html` (most up-to-date)

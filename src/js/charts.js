@@ -1,6 +1,11 @@
 /* js/charts.js */
 import { salesOrderService } from './data.js';
 
+// Register the datalabels plugin but disable it by default
+// We'll enable it only for pie charts
+Chart.register(ChartDataLabels);
+Chart.defaults.plugins.datalabels.display = false;
+
 let pieChartInstance = null;
 let lineChartInstance = null;
 let categoryPieChartInstance = null;
@@ -94,7 +99,36 @@ export const initDashboardCharts = () => {
                     ]
                 }]
             },
-            options: commonOptions
+            options: {
+                ...commonOptions,
+                plugins: {
+                    ...commonOptions.plugins,
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const label = context.label || '';
+                                const value = context.parsed;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = ((value / total) * 100).toFixed(1);
+                                return `${label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    },
+                    datalabels: {
+                        display: true,
+                        color: '#4b5563',
+                        font: {
+                            weight: 'bold',
+                            size: 14
+                        },
+                        formatter: (value, context) => {
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = ((value / total) * 100).toFixed(1);
+                            return percentage + '%';
+                        }
+                    }
+                }
+            }
         });
 
         // Line Chart
@@ -220,6 +254,7 @@ const updateCharts = () => {
 // Category Charts Initialization
 export const initCategoryCharts = () => {
     const chartMonthCategorySelect = document.getElementById('chartMonthCategory');
+    const categoryFilterSelect = document.getElementById('categoryFilter');
     const orderCategoryCanvas = document.getElementById('orderCategoryChart');
     const dailyCategoryCanvas = document.getElementById('dailyCategoryChart');
 
@@ -303,7 +338,36 @@ export const initCategoryCharts = () => {
                 ]
             }]
         },
-        options: commonOptions
+        options: {
+            ...commonOptions,
+            plugins: {
+                ...commonOptions.plugins,
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            const label = context.label || '';
+                            const value = context.parsed;
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = ((value / total) * 100).toFixed(1);
+                            return `${label}: ${value} (${percentage}%)`;
+                        }
+                    }
+                },
+                datalabels: {
+                    display: true,
+                    color: '#4b5563',
+                    font: {
+                        weight: 'bold',
+                        size: 14
+                    },
+                    formatter: (value, context) => {
+                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return percentage + '%';
+                    }
+                }
+            }
+        }
     });
 
     // Initialize Stacked Bar Chart
@@ -361,17 +425,22 @@ export const initCategoryCharts = () => {
 
     updateCategoryCharts();
 
-    // Event Listener
+    // Event Listeners
     chartMonthCategorySelect.addEventListener('change', updateCategoryCharts);
+    if (categoryFilterSelect) {
+        categoryFilterSelect.addEventListener('change', updateCategoryCharts);
+    }
 };
 
 const updateCategoryCharts = () => {
     const chartMonthCategorySelect = document.getElementById('chartMonthCategory');
+    const categoryFilterSelect = document.getElementById('categoryFilter');
     if (!chartMonthCategorySelect || !categoryPieChartInstance || !categoryStackedBarChartInstance) return;
 
     if (!chartMonthCategorySelect.value) return;
 
     const [selectedMonth, selectedYear] = chartMonthCategorySelect.value.split('-').map(Number);
+    const selectedCategory = categoryFilterSelect ? categoryFilterSelect.value : 'All';
 
     const allOrders = salesOrderService.getAllOrders();
 
@@ -433,12 +502,33 @@ const updateCategoryCharts = () => {
         }
     });
 
-    // Update chart data
+    // Update chart data based on filter
     categoryStackedBarChartInstance.data.labels = lineLabels;
-    categoryStackedBarChartInstance.data.datasets[0].data = dailyCategoryCounts['Electronics'];
-    categoryStackedBarChartInstance.data.datasets[1].data = dailyCategoryCounts['Clothing'];
-    categoryStackedBarChartInstance.data.datasets[2].data = dailyCategoryCounts['Food'];
-    categoryStackedBarChartInstance.data.datasets[3].data = dailyCategoryCounts['Books'];
+
+    if (selectedCategory === 'All') {
+        // Show all categories (stacked)
+        categoryStackedBarChartInstance.data.datasets[0].data = dailyCategoryCounts['Electronics'];
+        categoryStackedBarChartInstance.data.datasets[1].data = dailyCategoryCounts['Clothing'];
+        categoryStackedBarChartInstance.data.datasets[2].data = dailyCategoryCounts['Food'];
+        categoryStackedBarChartInstance.data.datasets[3].data = dailyCategoryCounts['Books'];
+
+        // Show all datasets
+        categoryStackedBarChartInstance.data.datasets.forEach(dataset => {
+            dataset.hidden = false;
+        });
+    } else {
+        // Show only selected category
+        categoryStackedBarChartInstance.data.datasets.forEach((dataset, index) => {
+            const categoryName = categories[index];
+            if (categoryName === selectedCategory) {
+                dataset.data = dailyCategoryCounts[categoryName];
+                dataset.hidden = false;
+            } else {
+                dataset.hidden = true;
+            }
+        });
+    }
+
     categoryStackedBarChartInstance.update();
 };
 

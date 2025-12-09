@@ -301,6 +301,23 @@
     .line-item-row .remove-item-btn {
         width: 100%;
     }
+
+    /* Chart Controls Mobile */
+    .chart-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm)
+    }
+
+    .chart-controls .input-group {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .chart-controls select {
+        width: 100%;
+        min-width: auto;
+    }
 }
 
 /* Tablet: 768px - 1023px */

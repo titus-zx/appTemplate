@@ -1251,6 +1251,7 @@ body.sidebar-collapsed .main-nav a.active i {
 .chart-controls {
     display: flex;
     justify-content: flex-end;
+    margin-bottom: var(--spacing-sm);
 }
 
 .chart-controls .input-group {
@@ -1258,6 +1259,7 @@ body.sidebar-collapsed .main-nav a.active i {
     align-items: center;
     gap: var(--spacing-md);
     margin-bottom: 0;
+    margin-left: var(--spacing-sm);
 }
 
 .chart-controls select {

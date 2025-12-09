@@ -4,7 +4,7 @@
 **Module Name**: Product Management  
 **Module ID**: Module-3-Products  
 **Purpose**: Manage product catalog including product information, pricing, and inventory  
-**File**: products.html (to be implemented)
+**File**: [products.html](../src/products.html)
 
 ---
 

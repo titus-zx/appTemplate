@@ -4,7 +4,7 @@
 **Module Name**: Customer Management  
 **Module ID**: Module-2-Customers  
 **Purpose**: Manage customer information and relationships  
-**File**: [customers.html](file:///c:/Workspace/xapiens/appTemplate/src/customers.html)
+**File**: [customers.html](../src/customers.html)
 
 ---
 

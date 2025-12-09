@@ -547,8 +547,8 @@ All data table modules must be fully responsive:
 
 | Module ID | Module Name | File | Status |
 |-----------|-------------|------|--------|
-| Module-0-Dashboard | Dashboard / Home | [home.html](file:///c:/Workspace/xapiens/appTemplate/src/home.html) | ✅ Documented |
-| Module-1-Sales | Sales Order Management | [sales.html](file:///c:/Workspace/xapiens/appTemplate/src/sales.html) | ✅ Documented |
+| Module-0-Dashboard | Dashboard / Home | [home.html](../src/home.html) | ✅ Documented |
+| Module-1-Sales | Sales Order Management | [sales.html](../src/sales.html) | ✅ Documented |
 | Module-2-Customers | Customer Management | - | 📝 Pending |
 | Module-3-Products | Product Management | - | 📝 Pending |
 | Module-4-Reports | Reports & Analytics | - | 📝 Pending |
