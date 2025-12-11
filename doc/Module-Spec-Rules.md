@@ -5,6 +5,46 @@ This document defines the common data specification rules, standards, and guidel
 
 ---
 
+## Version History
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.0 | 2024-12-06 | Initial module specification standards document |
+| 1.1 | 2024-12-11 | Added requirement for version history at top of module specs; Added version history consolidation rules with examples |
+
+> **Version History Rules**:
+> 
+> 1. **When updating this specification**, add a new row to the version history table above with the version number, date, and a brief description of changes.
+> 
+> 2. **Same-Day Changes**: If multiple changes are made on the same day, consolidate them under a **single version entry** rather than creating multiple rows. This makes it easier to see all changes for a given version.
+>    - ✅ **Correct**: One version entry with combined changes description
+>    - ❌ **Incorrect**: Multiple version entries with the same date
+> 
+> 3. **Change Description Format**:
+>    - Use semicolons (`;`) to separate multiple changes in the same version
+>    - Keep descriptions concise but clear
+>    - Example: `Added field X; Updated validation for Y; Removed deprecated Z`
+> 
+> 4. **Version Numbering**: Follow semantic versioning (MAJOR.MINOR.PATCH)
+>    - Increment MINOR for new sections or significant additions
+>    - Increment PATCH for clarifications or minor updates
+> 
+> **Examples**:
+> 
+> ✅ **Correct** - Same-day changes consolidated:
+> ```
+> | 1.2 | 2024-12-11 | Added Data Versioning section; Updated field validation rules; Fixed typos in examples |
+> ```
+> 
+> ❌ **Incorrect** - Same-day changes split:
+> ```
+> | 1.2 | 2024-12-11 | Added Data Versioning section |
+> | 1.3 | 2024-12-11 | Updated field validation rules |
+> | 1.4 | 2024-12-11 | Fixed typos in examples |
+> ```
+
+---
+
 ## 1. Data Specification Standards
 
 ### 1.1 Field Specification Format
@@ -85,7 +125,13 @@ Each module specification must include:
    - Purpose
    - File reference
 
-2. **Menu Integration** ⭐ NEW
+2. **Version History** ⭐ MUST BE AT TOP
+   - Placed immediately after Module Overview
+   - Table format with Version, Date, Author, Changes columns
+   - Most recent version at the bottom
+   - Update when specification changes
+
+3. **Menu Integration**
    - Display Name
    - Menu Icon (Phosphor Icons)
    - Menu Section (MAIN/SETTINGS)
@@ -96,16 +142,16 @@ Each module specification must include:
    - File Name
    - Generated code examples
 
-3. **Main Table Specification**
+4. **Main Table Specification**
    - Complete field list with all columns
    - Field details subsection
    - Data type specifications
 
-4. **Child Tables** (if applicable)
+5. **Child Tables** (if applicable)
    - Separate table for each child entity
    - Relationship documentation
 
-5. **Relationships**
+6. **Relationships**
    - Parent-child relationships
    - Data integrity rules
 

@@ -76,12 +76,17 @@ const initialSalesOrders = generateMockOrders();
 
 
 // Initialize sales orders in localStorage if not already present
-const DATA_VERSION = 'v1.8'; // Increment this to force data reset
+// Data Version - Increment when data structure changes to force regeneration
+// Format: MAJOR.MINOR.PATCH (semantic versioning)
+// - MAJOR: Breaking changes (field renamed/removed)
+// - MINOR: New fields, status values changed  
+// - PATCH: Sample data improvements only
+const DATA_VERSION = '1.2.0'; // v1.2.0: Added Category field (Personal/Corporate) to customers
 export function initializeSalesOrders() {
     const storedVersion = localStorage.getItem('dataVersion');
     if (!localStorage.getItem('salesOrders') || storedVersion !== DATA_VERSION) {
         setLocalStorageItem('salesOrders', initialSalesOrders);
-        localStorage.setItem('dataVersion', DATA_VERSION);
+        // Version is set by initializeAllData()
     }
 }
 
@@ -134,6 +139,41 @@ export const salesOrderService = {
     }
 };
 
+// ============================================================================
+// Centralized Data Initialization
+// ============================================================================
+
+/**
+ * Initialize all application data with version checking
+ * This function coordinates initialization of all data stores and manages versioning
+ * 
+ * When DATA_VERSION changes:
+ * - All localStorage data is regenerated
+ * - New version is stored
+ * - Console logs the version change
+ */
+export function initializeAllData() {
+    const storedVersion = localStorage.getItem('dataVersion');
+    const isVersionMismatch = storedVersion !== DATA_VERSION;
+
+    if (isVersionMismatch) {
+        console.log(`Data version mismatch. Stored: ${storedVersion}, Current: ${DATA_VERSION}`);
+        console.log('Regenerating all sample data...');
+    }
+
+    // Initialize all data stores
+    initializeSalesOrders();
+    initializeCustomers();
+    // Add future data stores here (e.g., initializeProducts())
+
+    // Store version after all data is initialized
+    if (isVersionMismatch) {
+        localStorage.setItem('dataVersion', DATA_VERSION);
+        console.log(`Data initialized with version ${DATA_VERSION}`);
+    }
+}
+
+
 // Sample Data Generator for Customers
 const generateMockCustomers = () => {
     const customers = [];
@@ -147,7 +187,8 @@ const generateMockCustomers = () => {
         "PT Teknologi Nusantara", "CV Digital Indonesia", null, null
     ];
     const cities = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Yogyakarta"];
-    const statuses = ["Active", "Active", "Active", "Inactive", "Prospect"];
+    const statuses = ["Active", "Active", "Active", "Inactive", "Pending"];
+    const categories = ["Personal", "Corporate"];
 
     names.forEach((name, index) => {
         const firstName = name.split(' ')[0].toLowerCase();
@@ -158,6 +199,7 @@ const generateMockCustomers = () => {
             customerName: name,
             email: `${firstName}${index + 1}@example.com`,
             phone: `+62 8${Math.floor(Math.random() * 90 + 10)}-${Math.floor(Math.random() * 9000 + 1000)}-${Math.floor(Math.random() * 9000 + 1000)}`,
+            category: company ? "Corporate" : "Personal", // Corporate if has company, otherwise Personal
             company: company,
             status: statuses[Math.floor(Math.random() * statuses.length)],
             address: `Jl. ${cities[index % cities.length]} No. ${Math.floor(Math.random() * 100 + 1)}`,
@@ -179,6 +221,7 @@ export function initializeCustomers() {
     const storedVersion = localStorage.getItem('dataVersion');
     if (!localStorage.getItem('customers') || storedVersion !== DATA_VERSION) {
         setLocalStorageItem('customers', initialCustomers);
+        // Version is set by initializeAllData()
     }
 }
 
@@ -475,3 +518,9 @@ export const productService = {
         return true;
     }
 };
+
+// ============================================================================
+// Auto-initialize all data on module load
+// This must be at the end of the file after all data generators are defined
+// ============================================================================
+initializeAllData();

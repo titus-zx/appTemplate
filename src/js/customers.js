@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadingStateDiv = document.getElementById('loadingState');
     const searchCustomerInput = document.getElementById('searchCustomer');
     const filterStatusSelect = document.getElementById('filterStatus');
+    const filterCategorySelect = document.getElementById('filterCategory');
     const filterCompanyInput = document.getElementById('filterCompany');
     const itemsPerPageSelect = document.getElementById('itemsPerPage');
     const firstPageBtn = document.getElementById('firstPage');
@@ -61,11 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
         customersToRender.forEach(customer => {
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td data-label="Customer ID">${customer.id}</td>
-                <td data-label="Customer Name">${customer.customerName}</td>
-                <td data-label="Email">${customer.email}</td>
-                <td data-label="Phone">${customer.phone}</td>
-                <td data-label="Company">${customer.company || '-'}</td>
+                <td data-label="Customer ID" title="${customer.id}">${customer.id}</td>
+                <td data-label="Customer Name" title="${customer.customerName}">${customer.customerName}</td>
+                <td data-label="Email" title="${customer.email}">${customer.email}</td>
+                <td data-label="Phone" title="${customer.phone}">${customer.phone}</td>
+                <td data-label="Category" title="${customer.category || 'Personal'}">${customer.category || 'Personal'}</td>
+                <td data-label="Company" title="${customer.company || '-'}">${customer.company || '-'}</td>
                 <td data-label="Status">
                     <span class="badge badge-${customer.status.toLowerCase()}">${customer.status}</span>
                 </td>
@@ -102,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const allCustomers = customerService.getAllCustomers();
         const searchTerm = searchCustomerInput ? searchCustomerInput.value.toLowerCase() : '';
         const statusFilter = filterStatusSelect ? filterStatusSelect.value : 'All';
+        const categoryFilter = filterCategorySelect ? filterCategorySelect.value : 'All';
         const companyFilter = filterCompanyInput ? filterCompanyInput.value.toLowerCase() : '';
 
         currentCustomers = allCustomers.filter(customer => {
@@ -112,9 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 customer.phone.toLowerCase().includes(searchTerm);
 
             const matchesStatus = statusFilter === 'All' || customer.status === statusFilter;
+            const matchesCategory = categoryFilter === 'All' || (customer.category || 'Personal') === categoryFilter;
             const matchesCompany = !companyFilter || (customer.company && customer.company.toLowerCase().includes(companyFilter));
 
-            return matchesSearch && matchesStatus && matchesCompany;
+            return matchesSearch && matchesStatus && matchesCategory && matchesCompany;
         });
 
         currentPage = 1;
@@ -145,6 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
         customerForm.reset();
         document.getElementById('modalCustomerId').value = '';
         document.getElementById('modalStatus').value = 'Active';
+        document.getElementById('modalCategory').value = 'Personal';
         document.getElementById('modalCountry').value = 'Indonesia';
         document.getElementById('customerModalTitle').innerHTML = '<i class="ph ph-user-plus"></i> New Customer';
         customerModal.classList.add('show');
@@ -160,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('modalCustomerName').value = customer.customerName;
         document.getElementById('modalEmail').value = customer.email;
         document.getElementById('modalPhone').value = customer.phone;
+        document.getElementById('modalCategory').value = customer.category || 'Personal';
         document.getElementById('modalCompany').value = customer.company || '';
         document.getElementById('modalStatus').value = customer.status;
         document.getElementById('modalAddress').value = customer.address || '';
@@ -185,6 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
             customerName: document.getElementById('modalCustomerName').value,
             email: document.getElementById('modalEmail').value,
             phone: document.getElementById('modalPhone').value,
+            category: document.getElementById('modalCategory').value,
             company: document.getElementById('modalCompany').value,
             status: document.getElementById('modalStatus').value,
             address: document.getElementById('modalAddress').value,
@@ -241,6 +248,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (filterStatusSelect) {
         filterStatusSelect.addEventListener('change', applyFilters);
+    }
+    if (filterCategorySelect) {
+        filterCategorySelect.addEventListener('change', applyFilters);
     }
     if (filterCompanyInput) {
         filterCompanyInput.addEventListener('input', applyFilters);

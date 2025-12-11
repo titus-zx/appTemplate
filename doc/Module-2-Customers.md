@@ -8,6 +8,15 @@
 
 ---
 
+## Version History
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0 | 2024-12-07 | System | Initial customer management specification |
+| 1.1 | 2024-12-11 | System | Replaced 'Prospect' status with 'Pending'; Added Category field (Personal/Corporate) after Phone |
+
+---
+
 ## Menu Integration
 
 | Property | Value |
@@ -52,14 +61,15 @@
 | 3 | Customer Name | text | Y | Y | input | Full name of the customer |
 | 4 | Email | text | Y | Y | input | Customer email address |
 | 5 | Phone | text | Y | Y | input | Customer phone number |
-| 6 | Company | text | N | Y | input | Company name (if applicable) |
-| 7 | Status | text | Y | Y | combobox | Customer status (Active/Inactive/Prospect) |
-| 8 | Address | text | N | N | textarea | Full address of the customer |
-| 9 | City | text | N | N | input | City name |
-| 10 | Country | text | N | N | input | Country name |
-| 11 | Notes | text | N | N | textarea | Additional notes or comments about the customer |
-| 12 | Created At | datetime | N | N | - | Timestamp when customer was created (system field) |
-| 13 | Updated At | datetime | N | N | - | Timestamp when customer was last updated (system field) |
+| 6 | Category | text | Y | Y | combobox | Customer category (Personal/Corporate) |
+| 7 | Company | text | N | Y | input | Company name (if applicable) |
+| 8 | Status | text | Y | Y | combobox | Customer status (Active/Inactive/Pending) |
+| 9 | Address | text | N | N | textarea | Full address of the customer |
+| 10 | City | text | N | N | input | City name |
+| 11 | Country | text | N | N | input | Country name |
+| 12 | Notes | text | N | N | textarea | Additional notes or comments about the customer |
+| 13 | Created At | datetime | N | N | - | Timestamp when customer was created (system field) |
+| 14 | Updated At | datetime | N | N | - | Timestamp when customer was last updated (system field) |
 
 ### Field Details
 
@@ -86,6 +96,14 @@
 - **Pattern**: Numeric with optional +, -, (, ), spaces
 - **Example**: "+62 812-3456-7890", "08123456789"
 
+#### Category
+- **Options**:
+  - Personal
+  - Corporate
+- **Default**: Personal
+- **Validation**: Must be one of the predefined values
+- **Usage**: Determines customer type for segmentation and reporting
+
 #### Company
 - **Max Length**: 255 characters
 - **Validation**: Optional
@@ -95,7 +113,7 @@
 - **Options**:
   - Active
   - Inactive
-  - Prospect
+  - Pending
 - **Default**: Active
 - **Validation**: Must be one of the predefined values
 
@@ -144,7 +162,7 @@
 | Filter Name | Field Type | Options/Format | Description |
 |-------------|------------|----------------|-------------|
 | Search | text input | Free text | Search by Customer ID, Name, Email, or Phone |
-| Status | dropdown | All/Active/Inactive/Prospect | Filter by customer status |
+| Status | dropdown | All/Active/Inactive/Pending | Filter by customer status |
 | Company | text input | Free text | Filter by company name |
 
 ---
@@ -212,7 +230,7 @@ Columns displayed in the main data grid:
 ### Status Badge Colors
 - **Active**: Green (#10b981)
 - **Inactive**: Gray (#6b7280)
-- **Prospect**: Blue (#3b82f6)
+- **Pending**: Blue (#3b82f6)
 
 ### Empty State
 - **Icon**: ph-users
@@ -321,13 +339,8 @@ Columns displayed in the main data grid:
 
 ### Initial Data Set
 Include 10-15 sample customers on first load:
-- Mix of Active, Inactive, and Prospect statuses
+- Mix of Active, Inactive, and Pending statuses
 - Various companies and locations
 - Realistic Indonesian names and contact information
 
 ---
-
-## Version History
-| Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0 | 2024-12-07 | System | Initial customer management specification |

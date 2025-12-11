@@ -242,6 +242,82 @@ export const [module]Service = {
 };
 ```
 
+### ✅ Data Versioning Pattern
+
+**Purpose**: Automatically regenerate sample data when data structure changes
+
+**Add to data.js (at top, after imports):**
+```javascript
+// Data Version - Increment when data structure changes to force regeneration
+// Format: MAJOR.MINOR.PATCH (semantic versioning)
+// - MAJOR: Breaking changes (field renamed/removed)
+// - MINOR: New fields, status values changed  
+// - PATCH: Sample data improvements only
+const DATA_VERSION = '1.1.0'; // v1.1.0: Changed customer status Prospect → Pending
+```
+
+**When to Increment Version:**
+- **MAJOR** (x.0.0): Breaking changes
+  - Field renamed or removed
+  - Data structure fundamentally changed
+  - Example: `1.0.0` → `2.0.0`
+
+- **MINOR** (0.x.0): Non-breaking additions
+  - New fields added
+  - Status/enum values changed
+  - New relationships added
+  - Example: `1.0.0` → `1.1.0`
+
+- **PATCH** (0.0.x): Minor improvements
+  - Sample data quality improvements
+  - No structure changes
+  - Example: `1.0.0` → `1.0.1`
+
+**Initialization Pattern:**
+```javascript
+export function initialize[Module]() {
+    const storedVersion = localStorage.getItem('dataVersion');
+    if (!localStorage.getItem('[entities]') || storedVersion !== DATA_VERSION) {
+        setLocalStorageItem('[entities]', initial[Entities]);
+        // Version is set by initializeAllData()
+    }
+}
+
+// Centralized initialization (add at end of data.js)
+export function initializeAllData() {
+    const storedVersion = localStorage.getItem('dataVersion');
+    const isVersionMismatch = storedVersion !== DATA_VERSION;
+    
+    if (isVersionMismatch) {
+        console.log(`Data version mismatch. Stored: ${storedVersion}, Current: ${DATA_VERSION}`);
+        console.log('Regenerating all sample data...');
+    }
+    
+    // Initialize all data stores
+    initializeSalesOrders();
+    initializeCustomers();
+    initializeProducts(); // Add as modules are created
+    
+    // Store version after all data is initialized
+    if (isVersionMismatch) {
+        localStorage.setItem('dataVersion', DATA_VERSION);
+        console.log(`Data initialized with version ${DATA_VERSION}`);
+    }
+}
+
+// Auto-initialize all data on module load
+initializeAllData();
+```
+
+**Important Notes:**
+- ⚠️ Version changes will **clear all localStorage data**
+- Users will lose manually created data when version increments
+- This is intentional for development/testing environments
+- Production systems should use server-side persistence
+
+
+```
+
 ## Pre-Launch Checklist
 
 Before testing a new module, verify:

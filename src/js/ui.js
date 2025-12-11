@@ -109,10 +109,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ordersToRender.forEach(order => {
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td data-label="Order ID">${order.id}</td>
-                <td data-label="Customer Name">${order.customerName}</td>
-                <td data-label="Order Date">${formatDate(order.orderDate)}</td>
-                <td data-label="Total Amount">${formatCurrency(order.totalAmount)}</td>
+                <td data-label="Order ID" title="${order.id}">${order.id}</td>
+                <td data-label="Customer Name" title="${order.customerName}">${order.customerName}</td>
+                <td data-label="Order Date" title="${formatDate(order.orderDate)}">${formatDate(order.orderDate)}</td>
+                <td data-label="Total Amount" title="${formatCurrency(order.totalAmount)}">${formatCurrency(order.totalAmount)}</td>
                 <td data-label="Status"><span class="status-badge ${order.status.toLowerCase()}">${order.status}</span></td>
                 <td data-label="Actions" class="actions">
                     <button class="btn-icon edit-btn" data-id="${order.id}" aria-label="Edit order ${order.id}" title="Edit">

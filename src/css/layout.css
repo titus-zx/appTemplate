@@ -620,6 +620,8 @@ body.sidebar-collapsed .main-nav a.active i {
 .data-table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
+    /* Enable fixed layout for consistent column widths */
 }
 
 .data-table th,
@@ -674,6 +676,18 @@ body.sidebar-collapsed .main-nav a.active i {
     max-height: 40px;
     box-sizing: border-box;
     vertical-align: middle;
+    /* Text truncation with ellipsis */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Allow actions column to not truncate */
+.data-table td.actions {
+    overflow: visible;
+    white-space: nowrap;
+    width: 120px;
+    /* Fixed width for actions */
 }
 
 .data-table .actions {

@@ -3,8 +3,11 @@ import { salesOrderService } from './data.js';
 
 // Register the datalabels plugin but disable it by default
 // We'll enable it only for pie charts
-Chart.register(ChartDataLabels);
-Chart.defaults.plugins.datalabels.display = false;
+// Only register if Chart.js is loaded (for pages that use charts)
+if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {
+    Chart.register(ChartDataLabels);
+    Chart.defaults.plugins.datalabels.display = false;
+}
 
 let pieChartInstance = null;
 let lineChartInstance = null;

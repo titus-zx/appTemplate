@@ -8,6 +8,15 @@
 
 ---
 
+## Version History
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0 | 2024-12-06 | System | Initial dashboard specification |
+| 1.1 | 2024-12-09 | System | Added Category Charts section with pie chart (percentage labels) and stacked bar chart with category filter |
+
+---
+
 ## Menu Integration
 
 | Property | Value |
@@ -719,10 +728,5 @@ Chart.defaults.plugins.datalabels.display = false;
 3. Status colors consistent across charts
 4. Month selector shows only months with data
 
----
 
-## Version History
-| Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0 | 2024-12-06 | System | Initial dashboard specification |
-| 1.1 | 2024-12-09 | System | Added Category Charts section with pie chart (percentage labels) and stacked bar chart with category filter |
+---

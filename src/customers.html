@@ -44,7 +44,15 @@
                                 <option value="All">All Status</option>
                                 <option value="Active">Active</option>
                                 <option value="Inactive">Inactive</option>
-                                <option value="Prospect">Prospect</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                        <div class="filter-input-wrapper">
+                            <i class="ph ph-tag"></i>
+                            <select id="filterCategory" aria-label="Filter by category">
+                                <option value="All">All Categories</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Corporate">Corporate</option>
                             </select>
                         </div>
                         <div class="filter-input-wrapper">
@@ -79,6 +87,10 @@
                                     <th scope="col">
                                         <i class="ph ph-phone"></i>
                                         Phone
+                                    </th>
+                                    <th scope="col">
+                                        <i class="ph ph-tag"></i>
+                                        Category
                                     </th>
                                     <th scope="col">
                                         <i class="ph ph-buildings"></i>
@@ -193,7 +205,7 @@
                                 <select id="modalStatus" name="status" required aria-required="true">
                                     <option value="Active">Active</option>
                                     <option value="Inactive">Inactive</option>
-                                    <option value="Prospect">Prospect</option>
+                                    <option value="Pending">Pending</option>
                                 </select>
                             </div>
                             <div class="input-group">
@@ -219,6 +231,16 @@
                                 </label>
                                 <input type="tel" id="modalPhone" name="phone" required aria-required="true"
                                     placeholder="+62 812-3456-7890">
+                            </div>
+                            <div class="input-group">
+                                <label for="modalCategory">
+                                    <i class="ph ph-tag"></i>
+                                    Category <span class="required">*</span>
+                                </label>
+                                <select id="modalCategory" name="category" required aria-required="true">
+                                    <option value="Personal">Personal</option>
+                                    <option value="Corporate">Corporate</option>
+                                </select>
                             </div>
                             <div class="input-group">
                                 <label for="modalCompany">

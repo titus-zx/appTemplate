@@ -8,6 +8,15 @@
 
 ---
 
+## Version History
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0 | 2024-01-01 | System | Initial specification |
+| 1.1 | 2024-12-07 | System | Updated UI/UX standards: 40px rows, 85px header, 3:2:2:2 filter grid, .show modal class |
+
+---
+
 ## Menu Integration
 
 | Property | Value |
@@ -337,10 +346,3 @@ Columns displayed in the main data grid:
 - Focus visible on all interactive elements
 
 ---
-
-## 12. Version History
-
-| Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0 | 2024-01-01 | System | Initial specification |
-| 1.1 | 2024-12-07 | System | Updated UI/UX standards: 40px rows, 85px header, 3:2:2:2 filter grid, .show modal class |

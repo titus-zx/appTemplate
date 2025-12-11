@@ -8,6 +8,14 @@
 
 ---
 
+## Version History
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0 | 2024-12-07 | System | Initial product management specification |
+
+---
+
 ## Menu Integration
 
 | Property | Value |
@@ -362,9 +370,5 @@ Include 15-20 sample products on first load:
 7. Green Tea Pack (Food, Active, Medium stock)
 8. Novel - Fiction (Books, Discontinued, Zero stock)
 
----
 
-## Version History
-| Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0 | 2024-12-07 | System | Initial product management specification |
+---
